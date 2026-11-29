@@ -12,13 +12,11 @@ export default function TeamMemberCard({ member }: { member: TeamMember }) {
             alt={member.photo.alt}
             fill
             sizes="(min-width: 1921px) min(6.667vw, 171px), (min-width: 640px) 128px, 112px"
-            className={`object-cover ${
-              member.name === "Caio Lima"
-                ? "object-[center_35%]"
-                : member.name === "Cauã Gabriel" || member.name === "Ana Paula"
-                  ? "object-[center_40%]"
-                  : "object-top"
-            }`}
+            className="object-cover object-top"
+            style={{
+              objectPosition: member.photo.position,
+              scale: member.photo.scale,
+            }}
           />
         )}
       </div>
