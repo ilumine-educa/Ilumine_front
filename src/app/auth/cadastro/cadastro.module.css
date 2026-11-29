@@ -1,0 +1,23 @@
+@media (width < 768px) {
+  main:has(.form),
+  main:has(.form) > div,
+  section:has(.form) {
+    min-height: 100svh;
+  }
+
+  section:has(.form) {
+    padding-block: 1rem;
+  }
+
+  section:has(.form) > a {
+    margin-bottom: 0.75rem;
+  }
+
+  section:has(.form) > a img {
+    height: 2.5rem;
+  }
+
+  .form label[for] {
+    margin-bottom: 0.25rem;
+  }
+}

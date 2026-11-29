@@ -1,7 +1,7 @@
 export default function ImpactDecoration() {
   return (
     <div
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden max-md:hidden"
       aria-hidden="true"
     >
       {/* Mancha orgânica azul - superior esquerda */}

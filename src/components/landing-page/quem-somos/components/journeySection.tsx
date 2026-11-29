@@ -3,25 +3,29 @@ import { pillars } from "../about.data";
 
 export default function JourneySection() {
   return (
-    <section className="bg-surface px-4 py-24 sm:px-6 lg:px-12">
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-16">
+    <section className="bg-background" aria-labelledby="historia">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 md:py-20 lg:px-12">
+        <div className="mx-auto mb-8 max-w-3xl text-center">
           <SectionHeader
-            label="Nossa maneira de transformar"
-            title="Uma jornada de aprendizagem diferente."
-            description="Nosso propósito se traduz em três princípios que orientam a
-            experiência do Ilumine."
+            id="historia"
+            title="Nossa história"
+            description="O Ilumine nasceu com um propósito: tornar a aprendizagem mais inclusiva, acessível e personalizada, reconhecendo o potencial de cada criança."
+            spacing={false}
+            className="[&_h2]:mt-0"
           />
         </div>
 
-        <div className="grid gap-8 md:grid-cols-3">
+        <p className="mb-5 text-center text-sm leading-relaxed text-text-secondary sm:text-base">
+          Nosso propósito se traduz em três princípios que orientam a experiência do Ilumine.
+        </p>
+        <div className="grid gap-4 md:grid-cols-3 md:gap-5">
           {pillars.map((pillar) => {
             const Icon = pillar.icon;
 
             return (
               <article
                 key={pillar.number}
-                className="relative border-t-2 border-primary-light pt-8"
+                  className="rounded-3xl border border-border bg-surface p-5 sm:p-6"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-4xl font-bold text-primary/25">
@@ -31,7 +35,7 @@ export default function JourneySection() {
                   <Icon size={34} stroke={1.5} className="text-primary" />
                 </div>
 
-                <h3 className="mt-8 text-2xl font-bold text-text-primary">
+                <h3 className="mt-4 text-2xl font-bold text-text-primary">
                   {pillar.title}
                 </h3>
 

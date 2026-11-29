@@ -22,8 +22,8 @@ export default function PlansSection() {
         overflow-hidden
         bg-surface
         px-4 py-20
-        sm:px-6 sm:py-24
-        lg:px-12 lg:py-28
+        sm:px-6 md:py-24
+        max-md:py-14 lg:px-12 lg:py-28
       "
     >
       {/* Decorações */}
@@ -32,14 +32,15 @@ export default function PlansSection() {
       {/* Conteúdo */}
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Cabeçalho */}
-        <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-16">
+        <div className="mx-auto mb-8 max-w-3xl text-center md:mb-16">
           <SectionHeader
             id="plans-heading"
+            className="max-md:[&_h2]:mt-0"
             title="Nossos planos"
             highlight="para evoluir juntos."
             spacing={false}
           />
-          <fieldset className="mt-8" aria-describedby="billing-description">
+          <fieldset className="mt-8 max-md:mt-6" aria-describedby="billing-description">
             <legend className="sr-only">Período de cobrança</legend>
             <div className="relative mx-auto grid w-60 max-w-full grid-cols-2 rounded-full border border-border bg-surface-secondary p-1">
               <span

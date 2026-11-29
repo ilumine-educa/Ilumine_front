@@ -3,7 +3,7 @@ import { solutionSteps } from "../soluction.data";
 
 export default function SolutionSteps() {
   return (
-    <div className="mt-10 space-y-7">
+    <div className="mt-10 space-y-7 max-md:mt-7 max-md:space-y-5">
       {solutionSteps.map((step) => (
         <div
           key={step.number}

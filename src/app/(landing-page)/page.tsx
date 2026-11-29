@@ -34,6 +34,10 @@ export default function homePage() {
         // Acima de Full HD, o conjunto cresce até 1/3, incluindo o container
         // que determina o tamanho da criança. As telas menores ficam iguais.
         className={`${styles.hero}
+          max-md:[&>div]:pt-32 max-md:[&>div]:pb-16
+          max-md:[&>div>div:last-child]:hidden
+          max-md:[&_h1+div]:mt-5 max-md:[&_h1+div+div]:mt-7
+          max-md:[--corner-size:7rem] max-md:[&>svg]:h-6
           [&_h1]:text-[clamp(2.1rem,4.2vw,4.2rem)]
           [&_h1+div]:text-[clamp(1rem,1.4vw,1.4rem)]
           [&_a]:text-[clamp(.875rem,1vw,1rem)]

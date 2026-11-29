@@ -7,7 +7,6 @@ export type ContactOption = {
   description: string;
   action: string;
   href: string;
-  color: string;
 };
 
 export type SocialLink = {

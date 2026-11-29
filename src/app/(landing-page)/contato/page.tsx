@@ -42,7 +42,9 @@ export default function contatoPage() {
               label: "LinkedIn",
               href: "https://www.linkedin.com/in/ilumine/",
             }}
-            className="mt-16 sm:mt-14 lg:mt-12"
+            className="mt-8 lg:mt-10 lg:px-14"
+            contentClassName="max-w-none! gap-5! lg:gap-10! [&_h2]:mt-0 [&_p]:max-w-[54ch]"
+            actionsClassName="mt-0! flex-row! flex-wrap"
           />
         </div>
       </section>

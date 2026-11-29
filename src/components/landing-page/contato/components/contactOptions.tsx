@@ -6,8 +6,8 @@ export default function ContactOptions() {
   return (
     <div
       className="
-        grid grid-cols-1 gap-5
-        sm:grid-cols-2 lg:grid-cols-3
+        grid grid-cols-1 gap-4
+        md:grid-cols-3 lg:gap-5
       "
     >
       {contactOptions.map((option) => (

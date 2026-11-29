@@ -1,7 +1,7 @@
 
 export default function PlansDecorations() {
   return (
-    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden max-md:hidden">
 
       {/* Mancha azul esquerda */}
       <svg

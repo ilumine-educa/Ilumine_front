@@ -16,7 +16,7 @@ export default function CallToActionSection() {
       <CallToActionDecoration />
       <div className="mx-auto w-full max-w-[100rem] px-4 sm:px-8 lg:px-12 min-[1921px]:max-w-[min(83.333vw,133.333rem)] min-[1921px]:px-[min(2.5vw,4rem)]">
         <CallToAction
-          className={styles.panel}
+          className={`${styles.panel} max-md:py-10 max-md:[&>.pointer-events-none]:hidden`}
           title="Toda criança tem um potencial único."
           highlight="Vamos iluminar esse caminho?"
           description="

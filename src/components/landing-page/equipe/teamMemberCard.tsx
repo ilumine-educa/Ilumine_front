@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function TeamMemberCard({ member }: { member: TeamMember }) {
   return (
-    <article className="flex h-full flex-col gap-5 rounded-3xl border border-border bg-surface p-5 hover:border-primary-light hover:shadow-sm sm:flex-row sm:p-6">
+    <article className="flex h-full flex-col gap-4 rounded-3xl border border-border bg-background p-5 hover:border-primary-light hover:shadow-sm sm:flex-row sm:p-6">
       <div className="relative flex size-28 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-surface-secondary sm:size-32">
         {member.photo && (
           <Image

@@ -35,7 +35,7 @@ export default function InfoCard({
         hover:border-primary/30
         hover:shadow-xl
         ${isImpact
-          ? "isolate min-h-85 bg-background p-7 sm:p-8"
+          ? "isolate min-h-85 bg-background p-7 sm:p-8 max-md:min-h-0 max-md:p-6"
           : "bg-surface/95 p-6 shadow-sm backdrop-blur-sm sm:p-8 hover:-translate-y-1 hover:shadow-lg"
         }
       `}
@@ -47,6 +47,7 @@ export default function InfoCard({
             pointer-events-none absolute
             -right-12 -top-12 -z-10
             h-40 w-40 rounded-full
+            max-md:h-28 max-md:w-28
             transition-transform duration-500
             group-hover:scale-150
             ${decoration}
@@ -89,7 +90,7 @@ export default function InfoCard({
       </div>
 
       {/* Conteúdo */}
-      <div className={isImpact ? "mt-auto pt-12" : "mt-6"}>
+      <div className={isImpact ? "mt-auto pt-12 max-md:pt-5" : "mt-6"}>
         {isImpact && audience && (
           <span
             className="

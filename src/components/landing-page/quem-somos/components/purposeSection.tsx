@@ -3,19 +3,21 @@ import SectionHeader from "@/src/components/reusable/sectionHeader";
 
 export default function PurposeSection() {
   return (
-    <section className="px-4 py-24 sm:px-6 lg:px-12">
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-16">
+    <section className="bg-background" aria-labelledby="proposito">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 md:py-20 lg:px-12">
+        <div className="mx-auto mb-8 max-w-3xl text-center">
           <SectionHeader
-            label="Nosso propósito"
-            title="O que nos move?"
+            id="proposito"
+            title="Missão, visão e valores"
             description="Mais do que desenvolver tecnologia, queremos contribuir para uma educação que reconhece e valoriza cada criança."
+            spacing={false}
+            className="[&_h2]:mt-0"
           />
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:gap-5">
           {/* Missão e visão */}
-          <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-1">
+          <div className="grid gap-4 md:grid-cols-2 md:gap-5">
             {purposes.map((purpose) => {
               const Icon = purpose.icon;
 
@@ -23,15 +25,15 @@ export default function PurposeSection() {
                 <article
                   key={purpose.title}
                   className={`
-                    flex min-h-56 flex-col justify-center
-                    rounded-3xl p-7 sm:p-9
+                    flex flex-col items-start
+                    rounded-3xl p-5 sm:p-6
                     border border-border bg-surface text-text-primary
                     transition-all duration-300
                     hover:-translate-y-1 hover:shadow-lg
                   `}
                 >
                   <Icon
-                    size={42}
+                    size={32}
                     stroke={1.5}
                     className={
                       purpose.variant === "primary"
@@ -40,7 +42,7 @@ export default function PurposeSection() {
                     }
                   />
 
-                  <h3 className="mt-6 text-2xl font-bold">{purpose.title}</h3>
+                  <h3 className="mt-4 text-2xl font-bold">{purpose.title}</h3>
 
                   <p
                     className={` mt-3 max-w-lg text-sm leading-relaxed sm:text-base text-text-secondary`}
@@ -56,7 +58,7 @@ export default function PurposeSection() {
           <div
             className="
             grid grid-cols-1 gap-4
-            sm:gap-5 sm:grid-cols-2
+            md:gap-5 sm:grid-cols-2 lg:grid-cols-4
           "
           >
             {[values[0], values[2], values[1], values[3]].map((value) => {
@@ -66,11 +68,9 @@ export default function PurposeSection() {
                 <article
                   key={value.title}
                   className="
-                    flex aspect-square flex-col
-                    items-center justify-center
-                    gap-5 rounded-3xl
+                    flex flex-col items-start rounded-3xl
                     border border-border bg-surface
-                    p-4 sm:p-6
+                    p-5 sm:p-6
                     transition-all duration-300
                     hover:-translate-y-1 hover:shadow-lg
                   "
@@ -87,7 +87,7 @@ export default function PurposeSection() {
 
                   <h3
                     className="
-                    mt-5 text-lg font-bold text-text-primary
+                    mt-4 text-lg font-bold text-text-primary
                   "
                   >
                     {value.title}

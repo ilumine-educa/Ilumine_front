@@ -9,7 +9,7 @@ export default function SolutionSection() {
       id="solucao"
       className="
         relative isolate overflow-hidden
-        bg-background py-[clamp(4rem,7vw,10rem)]
+        bg-background py-[clamp(4rem,7vw,10rem)] max-md:py-14
       "
     >
       {/* Decoração superior */}
@@ -17,7 +17,7 @@ export default function SolutionSection() {
         className="
           pointer-events-none absolute inset-x-0 top-[-1px]
           z-0 h-[clamp(3rem,7vw,10rem)]
-          w-full rotate-180 scale-x-[-1]
+          w-full max-md:h-6 rotate-180 scale-x-[-1]
         "
         viewBox="0 0 1440 120"
         preserveAspectRatio="none"
@@ -38,7 +38,7 @@ export default function SolutionSection() {
       <div
         className="
           mx-auto grid w-full max-w-[100rem]
-          items-center gap-10 px-4 sm:px-8 lg:px-12
+          items-center gap-10 px-4 max-md:gap-8 sm:px-8 lg:px-12
           min-[1921px]:max-w-[min(83.333vw,133.333rem)]
           min-[1921px]:px-[min(2.5vw,4rem)]
           lg:grid-cols-[0.9fr_1.1fr]
@@ -55,6 +55,7 @@ export default function SolutionSection() {
               acompanhamento do desenvolvimento de cada criança.
             "
             align="left"
+            className="max-md:mb-0 max-md:[&_h2]:mt-0 max-md:[&_p]:mt-4"
           />
 
           <SolutionSteps />

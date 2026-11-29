@@ -12,8 +12,8 @@ export default function BenefitsSection() {
         overflow-hidden
         bg-background
         px-4 py-20
-        sm:px-6 sm:py-24
-        lg:px-12 lg:py-28
+        sm:px-6 md:py-24
+        max-md:py-14 lg:px-12 lg:py-28
       "
     >
       {/* Decorações */}
@@ -22,9 +22,10 @@ export default function BenefitsSection() {
       {/* Conteúdo principal */}
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Cabeçalho */}
-        <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-16">
+        <div className="mx-auto mb-8 max-w-3xl text-center md:mb-16">
           <SectionHeader
             id="benefits"
+            className="max-md:mb-0 max-md:[&_h2]:mt-0"
             title="Mais do que aprender,"
             highlight="é evoluir no próprio ritmo."
           />
@@ -34,7 +35,7 @@ export default function BenefitsSection() {
         <div
           className="
             grid grid-cols-1 gap-5
-            sm:grid-cols-2
+            max-md:gap-4 sm:grid-cols-2
             lg:grid-cols-3 lg:gap-6
           "
         >

@@ -2,7 +2,7 @@ export default function BenefitsDecorations() {
   return (
     <>
       {/* Elementos decorativos de fundo */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden max-md:hidden">
 
         {/* Mancha orgânica esquerda */}
         <svg

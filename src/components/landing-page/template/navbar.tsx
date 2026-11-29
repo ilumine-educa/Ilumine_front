@@ -54,7 +54,6 @@ export default function HomeNavbar() {
   const navLinks = [
     { label: "Início", href: "/" },
     { label: "Sobre nós", href: "/sobre" },
-    { label: "Nossa Equipe", href: "/equipe" },
     { label: "Contato", href: "/contato" },
   ];
 

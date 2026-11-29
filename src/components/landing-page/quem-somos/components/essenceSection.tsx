@@ -4,17 +4,17 @@ export default function EssenceSection() {
   return (
     <section
       id="sobre"
-      className="bg-surface px-4 py-24 sm:px-6 lg:px-12"
+      className="bg-surface"
     >
-      <div className="mx-auto max-w-7xl">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20 items-center">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 md:py-20 lg:px-12">
+        <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
           <div>
             <SectionHeader
-            label="Nossa essência"
-            title="A diferença não está na criança."
-            highlight="Está em como ensinamos."
-            align="left"
-            spacing={false}
+              label="Nossa essência"
+              title="A diferença não está na criança."
+              highlight="Está em como ensinamos."
+              align="left"
+              spacing={false}
             />
           </div>
 

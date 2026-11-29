@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { registerAccount } from "./actions";
+import styles from "./cadastro.module.css";
 import Link from "next/link";
 
 import AuthField from "@/src/components/reusable/auth/authField";
@@ -12,18 +13,18 @@ export default function CadastroPage() {
   const [state, action, pending] = useActionState(registerAccount, { success: false, message: "" });
   return (
     <>
-      <div className="mb-8 text-center">
+      <div className="mb-4 text-center md:mb-8">
         <h2 className="font-heading text-3xl font-bold text-text-primary sm:text-4xl">
           Vamos começar?
         </h2>
 
-        <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-base">
+        <p className="mt-1.5 text-sm leading-relaxed text-text-secondary sm:text-base md:mt-3">
           Crie sua conta e faça parte de uma aprendizagem mais inclusiva.
         </p>
       </div>
 
-      <form action={action} className="space-y-5">
-        <AuthField label="Nome" name="name" placeholder="Seu nome" autoComplete="name" maxLength={100} />
+      <form action={action} className={`${styles.form} flex flex-col gap-3 md:block md:space-y-5`}>
+        <AuthField label="Nome completo" name="name" placeholder="Seu nome completo" autoComplete="name" maxLength={100} />
         <AuthField
           label="E-mail"
           name="email"
@@ -74,7 +75,7 @@ export default function CadastroPage() {
           </span>
         </label>
 
-        <p role="status" aria-live="polite">{state.message}</p>
+        <p role="status" aria-live="polite" className="max-md:empty:sr-only">{state.message}</p>
         <button
           disabled={pending || state.success}
           type="submit"
@@ -85,7 +86,7 @@ export default function CadastroPage() {
         </button>
       </form>
 
-      <div className="mt-8 border-t border-border pt-6 text-center">
+      <div className="mt-4 border-t border-border pt-3 text-center md:mt-8 md:pt-6">
         <p className="text-sm text-text-secondary">
           Já possui uma conta?{" "}
           <Link
@@ -99,7 +100,7 @@ export default function CadastroPage() {
 
       <Link
         href="/"
-        className="mt-8 text-center text-sm font-medium text-text-secondary hover:text-primary"
+        className="mt-3 text-center text-sm font-medium text-text-secondary hover:text-primary md:mt-8"
       >
         Voltar para a página inicial
       </Link>

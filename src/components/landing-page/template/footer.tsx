@@ -11,7 +11,6 @@ import CurrentYear from "../../reusable/data/currentYear";
 const navLinks = [
   { label: "Início", href: "/" },
   { label: "Sobre nós", href: "/sobre" },
-  { label: "Nossa Equipe", href: "/equipe" },
   { label: "Contato", href: "/contato" },
 ];
 

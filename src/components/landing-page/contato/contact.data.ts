@@ -1,8 +1,8 @@
 
 import {
   IconMail,
-  IconMessageCircle,
-  IconUsers,
+  IconMessageCircleQuestion,
+  IconHeartHandshake,
 } from "@tabler/icons-react";
 
 import type { ContactOption } from "./contact.types";
@@ -20,22 +20,19 @@ export const contactOptions: ContactOption[] = [
     description: "Dúvidas, informações e outras solicitações.",
     action: "Enviar e-mail",
     href: contactMailto("Contato geral"),
-    color: "bg-primary-light text-primary",
   },
   {
-    icon: IconMessageCircle,
+    icon: IconMessageCircleQuestion,
     title: "Suporte",
     description: "Precisa de ajuda com a plataforma? Fale com a gente.",
     action: "Solicitar suporte",
     href: contactMailto("Suporte"),
-    color: "bg-secondary-light text-secondary-ink",
   },
   {
-    icon: IconUsers,
+    icon: IconHeartHandshake,
     title: "Parcerias",
     description: "Vamos construir novas possibilidades juntos?",
     action: "Seja um parceiro",
     href: contactMailto("Parcerias"),
-    color: "bg-primary-light text-primary",
   },
 ];

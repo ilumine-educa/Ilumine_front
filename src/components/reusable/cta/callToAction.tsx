@@ -29,6 +29,8 @@ type CallToActionProps = {
   badgeIcon?: ReactNode;
 
   className?: string;
+  contentClassName?: string;
+  actionsClassName?: string;
   size?: "default" | "compact";
   layout?: "center" | "horizontal";
 };
@@ -44,6 +46,8 @@ export default function CallToAction({
   footerIcon,
   badgeIcon,
   className = "",
+  contentClassName = "",
+  actionsClassName = "",
   size = "default",
   layout = "center",
 }: CallToActionProps) {
@@ -113,6 +117,7 @@ export default function CallToAction({
               ? "flex max-w-6xl flex-col gap-8 lg:flex-row lg:items-center lg:justify-between"
               : "max-w-3xl text-center"
           }
+          ${contentClassName}
         `}
       >
         {/* Textos */}
@@ -169,6 +174,7 @@ export default function CallToAction({
                 : "mt-8 items-center justify-center sm:flex-row"
             }
             ${compact ? "sm:mt-5 lg:mt-0" : ""}
+            ${actionsClassName}
           `}
         >
           <Link
