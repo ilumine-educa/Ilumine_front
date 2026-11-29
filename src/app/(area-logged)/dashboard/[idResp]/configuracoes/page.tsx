@@ -1,8 +1,8 @@
-import { getDemoFamily } from "@/src/lib/demo/local";
+import { getFamily } from "@/src/lib/responsible/family";
 import SettingsForm from "@/src/components/area-logged/responsible/settingsForm";
 
 export default async function SettingsPage({ params }: { params: Promise<{ idResp: string }> }) {
   const { idResp } = await params;
-  const { account, settings } = await getDemoFamily(idResp);
-  return <SettingsForm account={account} settings={settings} />;
+  const { demo, account, settings } = await getFamily(idResp);
+  return <SettingsForm demo={demo} account={account} settings={settings} />;
 }

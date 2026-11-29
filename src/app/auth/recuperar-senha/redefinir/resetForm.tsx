@@ -13,7 +13,7 @@ export default function ResetForm({ token, reason }: { token?: string; reason?: 
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   return <>
-    <Heading title="Redefinir senha">{reason ?? "Escolha uma senha com pelo menos 8 caracteres."}</Heading>
+    <Heading title="Redefinir senha">{reason ?? "Escolha uma senha com pelo menos 12 caracteres."}</Heading>
     <form method="post" onSubmit={async event => {
       event.preventDefault();
       if (!token) return;
@@ -36,8 +36,8 @@ export default function ResetForm({ token, reason }: { token?: string; reason?: 
       }
     }}>
       <fieldset className="space-y-5" disabled={!token || busy}>
-        <AuthField label="Nova senha" name="password" type="password" autoComplete="new-password" minLength={8} placeholder="Digite a nova senha" />
-        <AuthField label="Confirmar nova senha" name="confirmation" type="password" autoComplete="new-password" minLength={8} placeholder="Repita a nova senha" />
+        <AuthField label="Nova senha" name="password" type="password" autoComplete="new-password" minLength={12} maxLength={128} placeholder="Digite a nova senha" />
+        <AuthField label="Confirmar nova senha" name="confirmation" type="password" autoComplete="new-password" minLength={12} maxLength={128} placeholder="Repita a nova senha" />
         {error && <p role="alert">{error}</p>}
         <button className={button}>{busy ? "Salvando…" : "Salvar nova senha"}</button>
       </fieldset>

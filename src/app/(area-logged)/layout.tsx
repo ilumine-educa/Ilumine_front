@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from "react";
-import { redirect } from "next/navigation";
+import { currentId } from "@/src/lib/responsible/family";
 import { isLocalDemo } from "@/src/lib/demo/local";
 
 import DashboardNavbar from "@/src/components/area-logged/template/dashboardNavbar";
@@ -9,11 +9,11 @@ interface DashboardLayoutProps {
 }
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
-  return <Suspense fallback={<p role="status" className="p-8 text-center">Carregando seu espaço…</p>}><DemoArea>{children}</DemoArea></Suspense>;
+  return <Suspense fallback={<p role="status" className="p-8 text-center">Carregando seu espaço…</p>}><PrivateArea>{children}</PrivateArea></Suspense>;
 }
 
-async function DemoArea({ children }: DashboardLayoutProps) {
-  if (!await isLocalDemo()) redirect("/auth/login");
+async function PrivateArea({ children }: DashboardLayoutProps) {
+  if (!await isLocalDemo()) await currentId();
   return (
     <div className="min-h-screen bg-background">
       <DashboardNavbar />

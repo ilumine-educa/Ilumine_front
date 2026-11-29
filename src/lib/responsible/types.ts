@@ -3,9 +3,11 @@ export type ChildProfile = {
   responsibleId: string;
   name: string;
   age: number;
+  birthDate?: string;
+  interval?: string;
   interests: string[];
   preferences: { sound: boolean; pace: "livre" | "pausado" };
-  accessibility: { largeText: boolean; highContrast: boolean; reducedMotion: boolean };
+  accessibility: { darkMode?: boolean; warm?: boolean; largeText: boolean; highContrast: boolean; reducedMotion: boolean };
 };
 
 export type AccountSettings = {

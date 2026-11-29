@@ -1,3 +1,7 @@
+"use client";
+
+import { useActionState } from "react";
+import { registerAccount } from "./actions";
 import Link from "next/link";
 
 import AuthField from "@/src/components/reusable/auth/authField";
@@ -5,6 +9,7 @@ import AuthField from "@/src/components/reusable/auth/authField";
 import { IconArrowRight } from "@tabler/icons-react";
 
 export default function CadastroPage() {
+  const [state, action, pending] = useActionState(registerAccount, { success: false, message: "" });
   return (
     <>
       <div className="mb-8 text-center">
@@ -17,13 +22,15 @@ export default function CadastroPage() {
         </p>
       </div>
 
-      <form className="space-y-5">
+      <form action={action} className="space-y-5">
+        <AuthField label="Nome" name="name" placeholder="Seu nome" autoComplete="name" maxLength={100} />
         <AuthField
           label="E-mail"
           name="email"
           type="email"
           placeholder="seuemail@exemplo.com"
           autoComplete="email"
+          maxLength={254}
         />
 
         <AuthField
@@ -32,7 +39,8 @@ export default function CadastroPage() {
           type="password"
           placeholder="Crie uma senha"
           autoComplete="new-password"
-          minLength={8}
+          minLength={12}
+          maxLength={128}
         />
 
         <AuthField
@@ -41,7 +49,8 @@ export default function CadastroPage() {
           type="password"
           placeholder="Digite sua senha novamente"
           autoComplete="new-password"
-          minLength={8}
+          minLength={12}
+          maxLength={128}
         />
 
         <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-text-secondary">
@@ -65,11 +74,13 @@ export default function CadastroPage() {
           </span>
         </label>
 
+        <p role="status" aria-live="polite">{state.message}</p>
         <button
+          disabled={pending || state.success}
           type="submit"
           className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-text-inverse transition-all hover:-translate-y-0.5 hover:bg-primary-hover"
         >
-          Criar minha conta
+          {pending ? "Cadastrando…" : "Criar minha conta"}
           <IconArrowRight size={18} />
         </button>
       </form>

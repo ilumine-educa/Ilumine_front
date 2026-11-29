@@ -1,8 +1,8 @@
 ## Demonstração local da Ilumine.Educa
 
-Execute `npm run demo`, abra [a tela de login](http://127.0.0.1:3000/auth/login) e selecione **Entrar na demonstração local**. Se a porta estiver ocupada, use a indicada no terminal. A demonstração também funciona com `npm run dev`. Ambos iniciam o servidor na interface de loopback.
+Execute `npm run demo`, abra [a tela de login](http://127.0.0.1:3000/auth/login) e selecione **Entrar na demonstração local**. Se a porta estiver ocupada, use a indicada no terminal. Use `npm run dev` para o modo de integração. Nesse modo, cadastro, login, perfil, crianças e acessibilidade usam a API do Azure. As operações de gravação alteram a base desse ambiente. No modo de demonstração, o cadastro permanece local e não grava dados.
 
-A família e a criança exibidas são fictícias. Os formulários permitem explorar os campos. Os jogos aceitam respostas, e a primeira fase de cada disciplina pode ser concluída. Perfis, configurações e progresso não são gravados. Em produção, o login de demonstração fica indisponível e as rotas privadas redirecionam para o login.
+A família e a criança exibidas são fictícias. Os formulários permitem explorar os campos. Os jogos aceitam respostas, e a primeira fase de cada disciplina pode ser concluída. Perfis, configurações e progresso não são gravados. Em produção, a demonstração fica indisponível. As rotas privadas exigem uma sessão válida da API.
 
 ### Integração pendente
 

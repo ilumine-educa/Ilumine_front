@@ -2,17 +2,19 @@ import { Suspense } from "react";
 import { demoProfilePath, isLocalDemo } from "@/src/lib/demo/local";
 import Link from "next/link";
 
-import AuthField from "@/src/components/reusable/auth/authField";
+import LoginForm from "./loginForm";
 import { IconArrowRight } from "@tabler/icons-react";
 
-async function DemoAccess() {
-  if (!await isLocalDemo()) return <p>O login estará disponível após a integração com a API.</p>;
+type Params = Promise<{ expirada?: string }>;
+
+async function LoginAccess({ searchParams }: { searchParams: Params }) {
+  if (!await isLocalDemo()) return <>{(await searchParams).expirada === "1" && <p role="status">Sua sessão expirou. Entre novamente.</p>}<LoginForm /></>;
   return <Link href={demoProfilePath} className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-semibold text-text-inverse hover:bg-primary-hover">
     Entrar na demonstração local <IconArrowRight size={18} />
   </Link>;
 }
 
-export default function LoginPage() {
+export default function LoginPage({ searchParams }: { searchParams: Params }) {
   return (
     <>
       <div className="mb-8">
@@ -25,46 +27,7 @@ export default function LoginPage() {
         </p>
       </div>
 
-      <div className="space-y-5">
-        <fieldset disabled className="space-y-5">
-          <AuthField
-            label="E-mail"
-            name="email"
-            type="email"
-            placeholder="seuemail@exemplo.com"
-            autoComplete="email"
-          />
-
-          <div>
-            <AuthField
-              label="Senha"
-              name="password"
-              type="password"
-              placeholder="Digite sua senha"
-              autoComplete="current-password"
-            />
-
-            <div className="mt-3 flex justify-end">
-              <Link
-                href="/auth/recuperar-senha"
-                className="text-xs font-semibold text-primary transition-colors hover:text-secondary-ink hover:underline"
-              >
-                Esqueceu sua senha?
-              </Link>
-            </div>
-          </div>
-
-          <label className="flex cursor-pointer items-center gap-2 text-sm text-text-secondary">
-            <input
-              type="checkbox"
-              name="remember"
-              className="size-4 accent-primary"
-            />
-            Manter conectado
-          </label>
-        </fieldset>
-        <Suspense fallback={null}><DemoAccess /></Suspense>
-      </div>
+      <Suspense fallback={<p>Carregando…</p>}><LoginAccess searchParams={searchParams} /></Suspense>
 
       <div className="mt-8 border-t border-border pt-6 text-center">
         <p className="text-sm text-text-secondary">

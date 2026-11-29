@@ -17,8 +17,8 @@ export async function requestLink(email: string) {
 }
 
 export async function resetPassword(token: string, password: string, confirmation: string) {
-  if (typeof password !== "string" || password.length < 8 || password.length > 256 || password !== confirmation) {
-    return "Use de 8 a 256 caracteres e confirme a mesma senha nos dois campos.";
+  if (typeof password !== "string" || password.length < 12 || password.length > 128 || password !== confirmation) {
+    return "Use de 12 a 128 caracteres e confirme a mesma senha nos dois campos.";
   }
   const service = getRecoveryService();
   if (!service) return "A redefinição de senha ainda está indisponível.";
