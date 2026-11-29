@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import type { AccountSettings, ChildProfile, PublicAccount } from "../responsible/types";
 
 export async function isLocalDemo() {
-  if (process.env.NODE_ENV !== "development") return false;
+  if (process.env.NODE_ENV !== "development" || process.env.npm_lifecycle_event !== "demo") return false;
   const host = (await headers()).get("host") ?? "";
   return /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(host);
 }

@@ -1,4 +1,4 @@
-import { getDemoFamily } from "@/src/lib/demo/local";
+import { getFamily } from "@/src/lib/responsible/family";
 import ChooseProfile from "@/src/components/area-logged/profile/chooseProfile";
 
 interface PageProps {
@@ -10,7 +10,7 @@ interface PageProps {
 export default async function ChooseProfilePage({ params }: PageProps) {
   const { idResp } = await params;
 
-  const { children } = await getDemoFamily(idResp);
+  const { children } = await getFamily(idResp);
 
   return <ChooseProfile responsibleId={idResp} profiles={children} />;
 }

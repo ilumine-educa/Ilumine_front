@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   IconBrandInstagram,
   IconBrandLinkedin,
-  IconBrandYoutube,
   IconArrowUpRight,
 } from "@tabler/icons-react";
 import CurrentYear from "../../reusable/data/currentYear";

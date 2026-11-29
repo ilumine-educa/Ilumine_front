@@ -70,7 +70,7 @@ export default function LessonGame({ map, subject, phase, quiet, sound, largeTex
       {finished ? <div role="status" className="mt-8 space-y-5">
         <IconCheck aria-hidden className="mx-auto size-14 text-success" />
         <h2 className="text-3xl">Fase concluída!</h2>
-        <p>Nesta demonstração, o progresso não é salvo.</p>
+        <p>O registro de progresso ainda não está disponível.</p>
         <Link href={map} className={button}>Voltar ao mapa</Link>
       </div> : <>
         <div aria-live="polite" className="my-5">

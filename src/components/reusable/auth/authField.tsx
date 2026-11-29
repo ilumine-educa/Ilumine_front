@@ -12,6 +12,7 @@ type AuthFieldProps = {
   autoComplete?: string;
   required?: boolean;
   minLength?: number;
+  maxLength?: number;
 };
 
 export default function AuthField({
@@ -22,6 +23,7 @@ export default function AuthField({
   autoComplete,
   required = true,
   minLength,
+  maxLength,
 }: AuthFieldProps) {
   const id = useId();
   const [showPassword, setShowPassword] = useState(false);
@@ -46,6 +48,7 @@ export default function AuthField({
           autoComplete={autoComplete}
           required={required}
           minLength={minLength}
+          maxLength={maxLength}
           className="
             min-h-12 w-full rounded-xl
             border border-border bg-surface
