@@ -1,6 +1,6 @@
 
 import { IconMail } from "@tabler/icons-react";
-import { contactEmail } from "../contact.data";
+import { contactEmail, contactMailto } from "../contact.data";
 
 export default function ContactEmail() {
   return (
@@ -24,7 +24,7 @@ export default function ContactEmail() {
       <span className="hidden text-border sm:block">|</span>
 
       <a
-        href={`mailto:${contactEmail}`}
+        href={contactMailto("Contato geral")}
         className="
           text-sm text-text-secondary
           transition-colors hover:text-primary

@@ -123,7 +123,7 @@ export default function HomeFooter() {
             </Link>
 
             <span className="mt-3 block text-xs text-text-secondary">
-              Projeto em desenvolvimento
+              A educação que se adapta.
             </span>
           </div>
 

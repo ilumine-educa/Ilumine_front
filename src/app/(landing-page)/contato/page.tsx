@@ -10,16 +10,17 @@ export default function contatoPage() {
         title="Vamos conversar?"
         description="Tem alguma dúvida, sugestão ou quer conhecer melhor o Ilumine? Será um prazer conversar com você."
         align="center"
+        decorations={false}
+        className="pt-24! pb-6! sm:pt-30! sm:pb-8! lg:pt-36!"
       />
       <section
         id="contato"
         className="
         relative isolate overflow-hidden
-        bg-background px-4 pb-20 pt-28
-        sm:px-6 sm:py-28 lg:px-12
+        bg-background pb-20 sm:pb-28
       "
       >
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto w-full max-w-[100rem] px-4 sm:px-8 lg:px-12 min-[1921px]:max-w-[min(83.333vw,133.333rem)] min-[1921px]:px-[min(2.5vw,4rem)]">
           {/* Opções de contato */}
           <ContactOptions />
 
@@ -41,7 +42,7 @@ export default function contatoPage() {
               label: "LinkedIn",
               href: "https://www.linkedin.com/in/ilumine/",
             }}
-            className="mt-20"
+            className="mt-16 sm:mt-14 lg:mt-12"
           />
         </div>
       </section>

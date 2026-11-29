@@ -21,13 +21,9 @@ export default function ContactCard({ option }: ContactCardProps) {
         hover:shadow-xl sm:p-8
       "
     >
-      <Icon
-        size={150}
-        stroke={1.7}
-        className="absolute pointer-events-none
-            -right-10 -top-15 rotate-35
-            text-primary/10"
-      />
+      <span className={`mb-4 inline-flex size-10 items-center justify-center rounded-xl ${option.color}`}>
+        <Icon size={22} stroke={1.7} aria-hidden="true" />
+      </span>
 
       <h3 className="text-2xl font-bold text-text-primary">
         {option.title}

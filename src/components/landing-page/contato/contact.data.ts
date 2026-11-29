@@ -7,7 +7,11 @@ import {
 
 import type { ContactOption } from "./contact.types";
 
-export const contactEmail = "contato@seudominio.com";
+export const contactEmail = "ilumine.edu@gmail.com";
+
+export function contactMailto(subject: string) {
+  return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`;
+}
 
 export const contactOptions: ContactOption[] = [
   {
@@ -15,7 +19,7 @@ export const contactOptions: ContactOption[] = [
     title: "Contato geral",
     description: "Dúvidas, informações e outras solicitações.",
     action: "Enviar e-mail",
-    href: `mailto:${contactEmail}`,
+    href: contactMailto("Contato geral"),
     color: "bg-primary-light text-primary",
   },
   {
@@ -23,7 +27,7 @@ export const contactOptions: ContactOption[] = [
     title: "Suporte",
     description: "Precisa de ajuda com a plataforma? Fale com a gente.",
     action: "Solicitar suporte",
-    href: "mailto:suporte@seudominio.com",
+    href: contactMailto("Suporte"),
     color: "bg-secondary-light text-secondary-ink",
   },
   {
@@ -31,7 +35,7 @@ export const contactOptions: ContactOption[] = [
     title: "Parcerias",
     description: "Vamos construir novas possibilidades juntos?",
     action: "Seja um parceiro",
-    href: "mailto:parcerias@seudominio.com",
+    href: contactMailto("Parcerias"),
     color: "bg-primary-light text-primary",
   },
 ];
