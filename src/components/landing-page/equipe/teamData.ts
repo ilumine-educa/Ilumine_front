@@ -2,7 +2,7 @@ import type { StaticImageData } from "next/image";
 import equipeProa from "@/public/images/equipe/EquipeProa.jpeg";
 import cauaGabriel from "@/public/images/equipe/cauagabriel.png";
 import caioLima from "@/public/images/equipe/caiolima.png";
-import brunoHenrique from "@/public/images/equipe/BrunoHenrique.png";
+import brunoHenrique from "@/public/images/equipe/brunohenrique.png";
 import anaPaula from "@/public/images/equipe/anapaula.png";
 import miguelCampos from "@/public/images/equipe/miguelcampos.png";
 import cauaBissoli from "@/public/images/equipe/cauavasco.png";
