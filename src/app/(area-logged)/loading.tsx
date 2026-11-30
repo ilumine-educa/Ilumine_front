@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Loading() {
   return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center gap-6 bg-surface">
+    <div className="flex min-h-[70vh] w-full flex-col items-center justify-center gap-6 bg-surface">
       {/* Logo animada */}
       <div className="animate-pulse">
         <Image

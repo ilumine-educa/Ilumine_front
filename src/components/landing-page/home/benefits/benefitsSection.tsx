@@ -35,7 +35,7 @@ export default function BenefitsSection() {
         <div
           className="
             grid grid-cols-1 gap-5
-            max-md:gap-4 sm:grid-cols-2
+            max-md:gap-4
             lg:grid-cols-3 lg:gap-6
           "
         >
@@ -46,10 +46,9 @@ export default function BenefitsSection() {
               <InfoCard
                 key={benefit.title}
                 variant="benefit"
-                icon={<Icon size={30} stroke={1.8} />}
+                icon={<Icon size={200} stroke={1.8} />}
                 title={benefit.title}
                 description={benefit.description}
-                color={benefit.color}
               />
             );
           })}

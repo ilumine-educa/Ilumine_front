@@ -1,14 +1,10 @@
-
 import type { ReactNode } from "react";
 
 type InfoCardProps = {
   icon: ReactNode;
   title: string;
   description: string;
-  number?: string;
   audience?: string;
-  color?: string;
-  decoration?: string;
   variant?: "impact" | "benefit";
 };
 
@@ -16,10 +12,7 @@ export default function InfoCard({
   icon,
   title,
   description,
-  number,
   audience,
-  color = "bg-primary-light text-primary",
-  decoration = "bg-primary-light/40",
   variant = "benefit",
 }: InfoCardProps) {
   const isImpact = variant === "impact";
@@ -34,27 +27,13 @@ export default function InfoCard({
         hover:-translate-y-2
         hover:border-primary/30
         hover:shadow-xl
-        ${isImpact
-          ? "isolate min-h-85 bg-background p-7 sm:p-8 max-md:min-h-0 max-md:p-6"
-          : "bg-surface/95 p-6 shadow-sm backdrop-blur-sm sm:p-8 hover:-translate-y-1 hover:shadow-lg"
+        ${
+          isImpact
+            ? "isolate bg-background p-7 sm:p-8 max-md:min-h-0 max-md:p-6"
+            : "bg-surface/95 p-6 shadow-sm backdrop-blur-sm sm:p-8 hover:-translate-y-1 hover:shadow-lg"
         }
       `}
     >
-      {/* Decoração */}
-      {isImpact && (
-        <div
-          className={`
-            pointer-events-none absolute
-            -right-12 -top-12 -z-10
-            h-40 w-40 rounded-full
-            max-md:h-28 max-md:w-28
-            transition-transform duration-500
-            group-hover:scale-150
-            ${decoration}
-          `}
-        />
-      )}
-
       {/* Cabeçalho */}
       <div
         className={`
@@ -62,35 +41,6 @@ export default function InfoCard({
           ${isImpact ? "justify-between" : ""}
         `}
       >
-        {isImpact && number && (
-          <span
-            className="
-              text-sm font-bold
-              tracking-wider text-text-secondary/70
-            "
-          >
-            {number}
-          </span>
-        )}
-
-        <div
-          className={`
-            flex h-14 w-14 shrink-0
-            items-center justify-center
-            rounded-2xl
-            ${color}
-            transition-transform duration-300
-            group-hover:scale-110
-            ${isImpact ? "group-hover:rotate-6" : ""}
-            ${!isImpact && !number ? "" : ""}
-          `}
-        >
-          {icon}
-        </div>
-      </div>
-
-      {/* Conteúdo */}
-      <div className={isImpact ? "mt-auto pt-12 max-md:pt-5" : "mt-6"}>
         {isImpact && audience && (
           <span
             className="
@@ -102,14 +52,29 @@ export default function InfoCard({
           </span>
         )}
 
-        <h3
+        <div
           className={`
-            font-bold text-text-primary
-            ${isImpact
-              ? "mt-3 text-2xl leading-snug"
-              : "mb-3 text-xl font-semibold"
+            transition-transform duration-300
+            group-hover:scale-110
+            text-primary/10
+            ${
+              isImpact
+                ? "absolute -right-25 -top-15 rotate-35"
+                : "absolute -right-25 -top-15"
             }
           `}
+        >
+          {icon}
+        </div>
+      </div>
+
+      {/* Conteúdo */}
+      <div className="flex-1 pt-5">
+        <h3
+          className="
+            text-text-primary
+            mb-3 text-xl font-semibold
+          "
         >
           {title}
         </h3>

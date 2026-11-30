@@ -30,21 +30,18 @@ export default function ImpactSection() {
         </div>
 
         {/* Cards de impacto */}
-        <div className="grid grid-cols-1 gap-5 max-md:gap-4 md:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 max-md:gap-4 md:grid-cols-2 xl:grid-cols-4">
           {impacts.map((impact) => {
             const Icon = impact.icon;
 
             return (
               <InfoCard
-                key={impact.number}
+                key={impact.audience}
                 variant="impact"
-                number={impact.number}
                 audience={impact.audience}
-                icon={<Icon size={29} stroke={1.7} />}
+                icon={<Icon size={200} stroke={1.7} />}
                 title={impact.title}
                 description={impact.description}
-                color={impact.color}
-                decoration={impact.decoration}
               />
             );
           })}
