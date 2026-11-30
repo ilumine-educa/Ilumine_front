@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import {
   IconArrowLeft,
@@ -20,6 +20,8 @@ import { useParams } from "next/navigation";
 
 import { pageWidth } from "@/src/components/area-logged/escolher-jogo/childUi";
 
+const MAX_SENTENCE_WORDS = 20;
+
 export default function CommunicationGame() {
   const params = useParams<{
     idResp: string;
@@ -36,9 +38,16 @@ export default function CommunicationGame() {
 
     return communicationWords.filter((word) => word.category === category);
   }, [category]);
+  const limitReached = selectedWords.length >= MAX_SENTENCE_WORDS;
+
+  useEffect(() => () => {
+    window.speechSynthesis?.cancel();
+  }, []);
 
   function addWord(word: CommunicationWord) {
-    setSelectedWords((previous) => [...previous, word]);
+    setSelectedWords((previous) =>
+      previous.length >= MAX_SENTENCE_WORDS ? previous : [...previous, word],
+    );
   }
 
   function removeWord(index: number) {
@@ -52,7 +61,7 @@ export default function CommunicationGame() {
   }
 
   function speakSentence() {
-    if (!selectedWords.length || !("speechSynthesis" in window)) {
+    if (!selectedWords.length || !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
       return;
     }
 
@@ -174,6 +183,11 @@ export default function CommunicationGame() {
             <p className="mt-1 text-sm text-text-secondary">
               Toque nas imagens para adicionar palavras à sua frase.
             </p>
+            <p className="mt-1 text-xs text-text-muted" aria-live="polite">
+              {limitReached
+                ? `Limite de ${MAX_SENTENCE_WORDS} palavras por frase atingido.`
+                : `${selectedWords.length} de ${MAX_SENTENCE_WORDS} palavras na frase.`}
+            </p>
           </div>
 
           {/* Categorias */}
@@ -181,6 +195,7 @@ export default function CommunicationGame() {
             <button
               type="button"
               onClick={() => setCategory("todas")}
+              aria-pressed={category === "todas"}
               className={`rounded-full px-5 py-3 text-sm font-semibold transition ${
                 category === "todas"
                   ? "bg-primary text-text-inverse"
@@ -195,6 +210,7 @@ export default function CommunicationGame() {
                 key={item.id}
                 type="button"
                 onClick={() => setCategory(item.id)}
+                aria-pressed={category === item.id}
                 className={`flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition ${
                   category === item.id
                     ? "bg-primary text-text-inverse"
@@ -214,7 +230,8 @@ export default function CommunicationGame() {
                 key={word.id}
                 type="button"
                 onClick={() => addWord(word)}
-                className="group flex min-h-36 flex-col items-center justify-center gap-3 rounded-3xl border border-border bg-surface p-5 shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-md active:scale-95"
+                disabled={limitReached}
+                className="group flex min-h-36 flex-col items-center justify-center gap-3 rounded-3xl border border-border bg-surface p-5 shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-md active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
               >
                 <span className="text-5xl transition group-hover:scale-110">
                   {word.emoji}

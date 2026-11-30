@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,7 +10,15 @@ import { IconMenu2, IconX } from "@tabler/icons-react";
 import ThemeSelector from "../../reusable/theme/themeSelector";
 import styles from "./navbar.module.css";
 
-export default function HomeNavbar() {
+interface HomeNavbarProps {
+  desktopAuth: ReactNode;
+  mobileAuth: ReactNode;
+}
+
+export default function HomeNavbar({
+  desktopAuth,
+  mobileAuth,
+}: HomeNavbarProps) {
   const pathname = usePathname().replace(/\/+$/, "") || "/";
 
   function currentItem(href: string) {
@@ -132,34 +140,7 @@ export default function HomeNavbar() {
 
         <div className="hidden shrink-0 items-center gap-2 text-sm font-semibold xl:flex">
           <ThemeSelector />
-          <Link
-            href="/auth/login"
-            className="
-              inline-flex items-center justify-center
-              whitespace-nowrap rounded-full
-              border border-secondary
-              px-5 py-2.5 text-[#ff8702]
-              transition-all duration-200
-              hover:bg-secondary hover:text-black
-            "
-          >
-            Entrar
-          </Link>
-
-          <Link
-            href="/auth/cadastro"
-            className="
-              inline-flex items-center justify-center
-              whitespace-nowrap rounded-full
-              bg-secondary px-5 py-2.5
-              text-white
-              transition-all duration-200
-              hover:bg-secondary-hover hover:text-black
-              hover:shadow-md
-            "
-          >
-            Criar Conta
-          </Link>
+          {desktopAuth}
         </div>
         {/* Botão Mobile */}
         <button
@@ -228,36 +209,11 @@ export default function HomeNavbar() {
           </div>
 
           {/* Ações Mobile */}
-          <div className="mt-4 flex flex-col gap-3 border-t border-border pt-5">
-            <Link
-              href="/auth/login"
-              onClick={closeMenu}
-              className="
-                flex items-center justify-center
-                rounded-full border border-secondary
-                px-5 py-3 font-semibold
-                text-[#ff8702]
-                transition-colors
-                hover:bg-secondary hover:text-black
-              "
-            >
-              Entrar
-            </Link>
-
-            <Link
-              href="/auth/cadastro"
-              onClick={closeMenu}
-              className="
-                flex items-center justify-center
-                rounded-full bg-secondary
-                px-5 py-3 font-semibold
-                text-white
-                transition-colors
-                hover:bg-secondary-hover hover:text-black
-              "
-            >
-              Criar Conta
-            </Link>
+          <div
+            onClick={closeMenu}
+            className="mt-4 flex flex-col gap-3 border-t border-border pt-5"
+          >
+            {mobileAuth}
           </div>
         </nav>
       </div>

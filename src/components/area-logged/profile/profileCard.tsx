@@ -41,6 +41,7 @@ export default function ProfileCard({
   options,
   selectedValue,
   onSelect,
+  auxiliaryLink,
   className = "",
 }: ProfileCardProps) {
   const isSelectable = !!options;
@@ -77,11 +78,14 @@ export default function ProfileCard({
           <div
             className="w-full shrink-0 sm:max-w-xs"
             onClick={(e) => e.stopPropagation()}
+            // Evita que Enter/Espaço no select ou no link auxiliar acionem o card.
+            onKeyDown={(e) => e.stopPropagation()}
           >
             <div className="relative">
               <select
                 value={selectedValue ?? ""}
                 onChange={(e) => onSelect?.(e.target.value)}
+                aria-label={`Selecionar ${title.toLowerCase()}`}
                 className="
                   w-full cursor-pointer appearance-none rounded-2xl
                   border border-border bg-surface px-4 py-4 pr-12
@@ -105,9 +109,18 @@ export default function ProfileCard({
                 className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-text-secondary"
               />
             </div>
-            <p className="text-center text-sm text-text-inverse">
-              Clique no card para continuar.
+            <p className="mt-2 text-center text-sm text-text-inverse">
+              {selectedValue ? "Clique no card para continuar." : "Selecione uma criança para continuar."}
             </p>
+            {auxiliaryLink && !href && (
+              <Link
+                href={auxiliaryLink.href}
+                onClick={(event) => event.stopPropagation()}
+                className="mt-2 flex min-h-11 items-center justify-center rounded-xl border border-white/40 px-3 text-center text-sm font-semibold text-text-inverse underline-offset-4 hover:underline"
+              >
+                {auxiliaryLink.label}
+              </Link>
+            )}
           </div>
         )}
 

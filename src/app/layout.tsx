@@ -23,14 +23,22 @@ export const metadata: Metadata = {
     "O aprendizado se torna mais acessível, divertido e personalizado.",
 };
 
+// Conteúdo estático (sem entrada do usuário): evita o flash de tema claro antes
+// da hidratação. A CSP permite scripts inline para o bootstrap do Next.
+const themeInitScript = `try{var t=localStorage.getItem("ilumine-theme");if(t==="warm"||t==="dark"){document.documentElement.dataset.theme=t}}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
+      suppressHydrationWarning
       className={`${fredoka.variable} ${poppins.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <ThemeSync />
         {children}

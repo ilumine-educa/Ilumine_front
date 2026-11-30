@@ -45,8 +45,8 @@ export default function LoginForm() {
             Manter conectado
           </label>
         </fieldset>
-        <p role="alert">{error}</p>
-        <button disabled={pending} className="min-h-12 w-full rounded-xl bg-primary font-semibold text-text-inverse">{pending ? "Entrando…" : "Entrar"}</button>
+        <p role="alert" aria-live="polite" className="min-h-5 text-sm font-medium text-error">{error}</p>
+        <button disabled={pending} className="min-h-12 w-full rounded-xl bg-primary font-semibold text-text-inverse disabled:cursor-wait disabled:opacity-60">{pending ? "Entrando…" : "Entrar"}</button>
       </form>
   );
 }

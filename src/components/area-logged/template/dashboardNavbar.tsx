@@ -6,24 +6,41 @@ import { usePathname } from "next/navigation";
 
 import { dashboardContainer } from "../responsible/dashboardUi";
 import { profileContainer } from "../profile/profileLayout";
-import LogoutButton from "./logoutButton";
 import { childContainer } from "../escolher-jogo/childUi";
 
+import LogoutButton from "./logoutButton";
 import ThemeSelector from "../../reusable/theme/themeSelector";
 
-export default function DashboardNavbar() {
+type Account = {
+  id: string;
+  name: string;
+};
+
+export default function DashboardNavbar({
+  account,
+}: {
+  account: Account | null;
+}) {
   const pathname = usePathname();
 
-  const isGameSelection = pathname.split("/").includes("escolher-jogo");
-
+  const isGameSelection = pathname.includes("/escolher-jogo");
   const isDashboard = pathname.startsWith("/dashboard/");
-  const container = isDashboard ? dashboardContainer : isGameSelection ? childContainer : profileContainer;
+
+  const container = isDashboard
+    ? dashboardContainer
+    : isGameSelection
+      ? childContainer
+      : profileContainer;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-surface backdrop-blur-md">
-      <nav className={`flex items-center justify-between ${container} ${isDashboard ? "h-16" : "h-20"}`}>
-        {/* Logo */}
-        <Link href="/">
+      <nav
+        aria-label="Navegação principal"
+        className={`flex items-center justify-between ${container} ${
+          isDashboard ? "h-16" : "h-20"
+        }`}
+      >
+        <Link href={account?.id ? `/escolha-perfil/${account.id}` : "/"}>
           <Image
             src="/logo.png"
             alt="Ilumine"
@@ -34,13 +51,10 @@ export default function DashboardNavbar() {
           />
         </Link>
 
-        {/* Ações */}
-        <div className="relative flex items-center gap-3">
-          <ThemeSelector floating />
+        <div className="flex items-center gap-3">
+          <ThemeSelector />
 
-          {!isGameSelection && (
-            <LogoutButton />
-          )}
+          {!isGameSelection && account && <LogoutButton />}
         </div>
       </nav>
     </header>

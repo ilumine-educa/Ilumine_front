@@ -24,7 +24,7 @@ const announcements = [
     title: "Conheça nossos planos",
     description:
       "Descubra recursos e possibilidades para tornar a experiência de aprendizagem ainda melhor.",
-    link: "/planos",
+    link: "/#planos",
     linkLabel: "Ver planos",
     icon: IconSparkles,
     color: "bg-secondary/10 text-secondary",
@@ -33,8 +33,8 @@ const announcements = [
     title: "Fique por dentro!",
     description:
       "Estamos sempre trabalhando para trazer novas experiências e ferramentas para o Ilumine.",
-    link: "/novidades",
-    linkLabel: "Ver novidades",
+    link: "/sobre",
+    linkLabel: "Conhecer o Ilumine",
     icon: IconPhone,
     color: "bg-secondary/10 text-secondary",
   },
@@ -42,7 +42,7 @@ const announcements = [
     title: "Sua privacidade importa!",
     description:
       "Saiba como cuidamos dos seus dados e protegemos as informações da sua família durante o uso do Ilumine Educa.",
-    link: "/termos-de-privacidade",
+    link: "/termos-e-privacidade",
     linkLabel: "Saiba mais sobre os termos",
     icon: IconShieldCheck,
     color: "bg-primary-light text-primary",

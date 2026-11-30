@@ -1,9 +1,6 @@
-"use client";
-
-import { useSyncExternalStore } from "react";
-
-const subscribe = () => () => {};
-
-export default function CurrentYear() {
-  return useSyncExternalStore(subscribe, () => new Date().getFullYear(), () => null);
+// Componente de servidor: o ano aparece no HTML inicial, sem depender de JS.
+// "use cache" evita o erro de prerender do Next 16 para valores de data/hora.
+export default async function CurrentYear() {
+  "use cache";
+  return <>{new Date().getFullYear()}</>;
 }

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 
 import {
   IconPalette,
@@ -36,8 +36,13 @@ const themes = [
 ];
 
 function readTheme(): Theme {
-  const saved = localStorage.getItem("ilumine-theme");
-  return saved === "warm" || saved === "dark" ? saved : "cold";
+  try {
+    const saved = localStorage.getItem("ilumine-theme");
+    return saved === "warm" || saved === "dark" ? saved : "cold";
+  } catch {
+    // Navegadores com armazenamento bloqueado continuam funcionando no tema padrão.
+    return "cold";
+  }
 }
 
 function subscribe(listener: () => void) {
@@ -62,22 +67,47 @@ export function ThemeSync() {
 export default function ThemeSelector({ floating = false }: { floating?: boolean }) {
   const theme = useSyncExternalStore(subscribe, readTheme, () => "cold");
   const [open, setOpen] = useState(false);
+  const container = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (container.current && !container.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
 
   function handleThemeChange(newTheme: Theme) {
-    localStorage.setItem("ilumine-theme", newTheme);
+    try {
+      localStorage.setItem("ilumine-theme", newTheme);
+    } catch {
+      // Sem persistência, ainda aplicamos o tema nesta sessão.
+    }
     window.dispatchEvent(new Event("ilumine-theme-change"));
 
     setOpen(false);
   }
 
   return (
-    <div className={floating ? "static" : "relative"}>
+    <div ref={container} className={floating ? "static" : "relative"}>
       {/* Botão do seletor */}
       <button
         type="button"
         onClick={() => setOpen(!open)}
         aria-label="Alterar tema"
-        aria-haspopup="true"
+        aria-haspopup="menu"
+        aria-controls={menuId}
         aria-expanded={open}
         className="
           flex w-full items-center justify-center gap-2
@@ -103,6 +133,9 @@ export default function ThemeSelector({ floating = false }: { floating?: boolean
 
       {/* Menu de temas */}
       <div
+        id={menuId}
+        role="menu"
+        aria-label="Temas"
         className={`
           z-[60]
           rounded-2xl border border-border
@@ -138,8 +171,9 @@ export default function ThemeSelector({ floating = false }: { floating?: boolean
               <button
                 key={item.id}
                 type="button"
+                role="menuitemradio"
+                aria-checked={active}
                 onClick={() => handleThemeChange(item.id)}
-                aria-pressed={active}
                 className={`
                   flex w-full items-center gap-3
                   rounded-xl p-3 text-left

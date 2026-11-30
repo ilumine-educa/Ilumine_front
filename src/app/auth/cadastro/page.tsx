@@ -54,6 +54,11 @@ export default function CadastroPage() {
           maxLength={128}
         />
 
+        <p className="text-xs leading-relaxed text-text-secondary">
+          Use pelo menos 12 caracteres, combinando letras maiúsculas e minúsculas,
+          números ou símbolos.
+        </p>
+
         <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-text-secondary">
           <input
             type="checkbox"
@@ -67,6 +72,7 @@ export default function CadastroPage() {
             <Link
               href="/termos-e-privacidade"
               target="_blank"
+              rel="noopener noreferrer"
               className="font-semibold text-primary hover:text-secondary-ink hover:underline"
             >
               Termos de Uso e Política de Privacidade
@@ -75,13 +81,22 @@ export default function CadastroPage() {
           </span>
         </label>
 
-        <p role="status" aria-live="polite" className="max-md:empty:sr-only">{state.message}</p>
+        {state.success ? (
+          <div role="status" aria-live="polite" className="rounded-xl border border-success/30 bg-success/10 p-4 text-sm text-text-primary">
+            <p className="font-semibold">{state.message}</p>
+            <Link href="/auth/login" className="mt-2 inline-flex min-h-11 items-center font-semibold text-primary hover:underline">
+              Entrar na minha conta
+            </Link>
+          </div>
+        ) : (
+          <p role="status" aria-live="polite" className="min-h-5 text-sm font-medium text-error">{state.message}</p>
+        )}
         <button
           disabled={pending || state.success}
           type="submit"
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-text-inverse transition-all hover:-translate-y-0.5 hover:bg-primary-hover"
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-text-inverse transition-all hover:-translate-y-0.5 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {pending ? "Cadastrando…" : "Criar minha conta"}
+          {pending ? "Cadastrando…" : state.success ? "Conta criada" : "Criar minha conta"}
           <IconArrowRight size={18} />
         </button>
       </form>

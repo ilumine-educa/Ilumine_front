@@ -38,7 +38,11 @@ export default function ResetForm({ token, reason }: { token?: string; reason?: 
       <fieldset className="space-y-5" disabled={!token || busy}>
         <AuthField label="Nova senha" name="password" type="password" autoComplete="new-password" minLength={12} maxLength={128} placeholder="Digite a nova senha" />
         <AuthField label="Confirmar nova senha" name="confirmation" type="password" autoComplete="new-password" minLength={12} maxLength={128} placeholder="Repita a nova senha" />
-        {error && <p role="alert">{error}</p>}
+        <p className="text-xs leading-relaxed text-text-secondary">
+          Use pelo menos 12 caracteres, combinando letras maiúsculas e minúsculas,
+          números ou símbolos.
+        </p>
+        {error && <p role="alert" aria-live="polite" className="text-sm font-medium text-error">{error}</p>}
         <button className={button}>{busy ? "Salvando…" : "Salvar nova senha"}</button>
       </fieldset>
     </form>

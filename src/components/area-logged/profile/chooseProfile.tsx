@@ -25,7 +25,8 @@ export default function ChooseProfile({
 }: ChooseProfileProps) {
   const router = useRouter();
   const hasChildren = children.length > 0;
-  const [childId, setChildId] = useState("");
+  // Já deixa a primeira criança selecionada: um clique no card basta para entrar.
+  const [childId, setChildId] = useState(children[0]?.id ?? "");
 
   return (
     <>
@@ -59,7 +60,7 @@ export default function ChooseProfile({
                       if (!childId) return;
 
                       router.push(
-                        `/escolher-jogo/${responsibleId}/${childId}`,
+                        `/escolher-jogo/${encodeURIComponent(responsibleId)}/${encodeURIComponent(childId)}`,
                       );
                     }
                   : undefined
@@ -74,14 +75,6 @@ export default function ChooseProfile({
               }
               selectedValue={childId}
               onSelect={setChildId}
-              auxiliaryLink={
-                hasChildren
-                  ? {
-                      label: "Cadastrar outra criança",
-                      href: `/dashboard/${responsibleId}/filhos?novo=1`,
-                    }
-                  : undefined
-              }
             />
 
             {/* Responsável */}

@@ -9,8 +9,12 @@ import { PageHeading, buttonClass, inputClass, panelClass } from "./dashboardUi"
 const monitoringPanel = `${panelClass} xl:px-4 xl:py-3`;
 
 export default function Monitoring({ profiles: children, responsibleId, today }: { profiles: ChildProfile[]; responsibleId: number; today: string }) {
-  const [childId, setChildId] = useState(children[0]?.id ?? "");
+  const [selectedId, setSelectedId] = useState(children[0]?.id ?? "");
   const [period, setPeriod] = useState("7");
+  // Se a lista mudar (criança removida), cai para o primeiro perfil válido.
+  const childId = children.some((item) => item.id === selectedId)
+    ? selectedId
+    : children[0]?.id ?? "";
   const child = children.find((item) => item.id === childId);
   const days = Array.from({ length: 7 }, (_, index) => {
     const date = new Date(`${today}T12:00:00`);
@@ -25,10 +29,10 @@ export default function Monitoring({ profiles: children, responsibleId, today }:
     </div>
     <section className={monitoringPanel} aria-label="Filtros de monitoramento">
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="text-sm font-semibold xl:flex xl:items-center xl:gap-3" htmlFor="monitor-child">Criança<select id="monitor-child" value={childId} disabled={!children.length} onChange={(event) => setChildId(event.target.value)} className={`${inputClass} xl:mt-0 xl:min-h-11 xl:py-2`}>{!children.length && <option value="">Nenhuma criança cadastrada</option>}{children.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.age} anos</option>)}</select></label>
+        <label className="text-sm font-semibold xl:flex xl:items-center xl:gap-3" htmlFor="monitor-child">Criança<select id="monitor-child" value={childId} disabled={!children.length} onChange={(event) => setSelectedId(event.target.value)} className={`${inputClass} xl:mt-0 xl:min-h-11 xl:py-2`}>{!children.length && <option value="">Nenhuma criança cadastrada</option>}{children.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.age} anos</option>)}</select></label>
         <label className="text-sm font-semibold xl:flex xl:items-center xl:gap-3" htmlFor="monitor-period">Período<select id="monitor-period" value={period} onChange={(event) => setPeriod(event.target.value)} className={`${inputClass} xl:mt-0 xl:min-h-11 xl:py-2`}><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select></label>
       </div>
-      <p className="mt-2 text-xs leading-relaxed text-text-secondary">A coleta de atividades e tempo de uso ainda não está integrada. Nenhum resultado é estimado ou gerado automaticamente.</p>
+      <p className="mt-2 text-xs leading-relaxed text-text-secondary">A coleta de atividades e tempo de uso ainda não está integrada. Nenhum resultado é estimado ou gerado automaticamente. O gráfico de rotina exibe sempre os últimos 7 dias.</p>
     </section>
     <div className="grid gap-3 md:grid-cols-3" aria-live="polite">
       {[

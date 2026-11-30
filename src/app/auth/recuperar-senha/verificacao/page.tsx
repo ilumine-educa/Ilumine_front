@@ -15,9 +15,13 @@ export default function VerifyEmail() {
     setMessage("");
     try {
       const result = await requestLink(request.email);
-      setRequest({ ...request, accepted: result === "accepted" });
-      setMessage(result === "accepted" ? "Solicitação de reenvio recebida." :
-        result === "unavailable" ? "O reenvio continua indisponível. Nenhum link foi enviado." : "Falha ao solicitar o reenvio. Tente novamente.");
+      if (result.startsWith("Muitas tentativas")) {
+        setMessage(result);
+      } else {
+        setRequest({ ...request, accepted: result === "accepted" });
+        setMessage(result === "accepted" ? "Solicitação de reenvio recebida." :
+          result === "unavailable" ? "O reenvio continua indisponível. Nenhum link foi enviado." : "Falha ao solicitar o reenvio. Tente novamente.");
+      }
     } catch {
       setMessage("Falha de conexão. Tente novamente.");
     } finally {
@@ -31,7 +35,7 @@ export default function VerifyEmail() {
         "O envio de links de recuperação ainda está indisponível. Nenhum e-mail foi enviado."}
     </Heading>
     {request && <button type="button" className={button} onClick={resend} disabled={busy}>{busy ? "Solicitando…" : "Reenviar link"}</button>}
-    <p role="status" className="mt-3 text-sm">{message}</p>
+    <p role="status" aria-live="polite" className="mt-3 text-sm font-medium">{message}</p>
     <Link href={base} className={link}>{request ? "Alterar e-mail" : "Informar e-mail"}</Link>
     <LoginLink />
   </>;

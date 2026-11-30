@@ -7,13 +7,13 @@ import { IconPlus, IconPencil, IconHeart, IconAdjustments, IconAccessible, IconU
 import type { ChildProfile } from "@/src/lib/responsible/types";
 import { PageHeading, PreferenceToggle, buttonClass, inputClass, panelClass } from "./dashboardUi";
 
-export default function ChildrenManager({ profiles: children, responsibleId, createInitially, demo }: { demo: boolean; profiles: ChildProfile[]; responsibleId: number; createInitially: boolean }) {
+export default function ChildrenManager({ profiles: children, responsibleId, createInitially, created, demo, minBirthDate, maxBirthDate }: { demo: boolean; profiles: ChildProfile[]; responsibleId: number; createInitially: boolean; created: boolean; minBirthDate: string; maxBirthDate: string }) {
   const [editing, setEditing] = useState<ChildProfile | "new" | null>(createInitially ? "new" : null);
   const formHeading = useRef<HTMLHeadingElement>(null);
   const addButton = useRef<HTMLButtonElement>(null);
   const profile = editing && editing !== "new" ? editing : undefined;
 
-  const [message, action, pending] = useActionState(saveChild.bind(null, String(responsibleId), profile?.id ?? null), "");
+  const [message, action, pending] = useActionState(saveChild.bind(null, String(responsibleId)), "");
 
   function open(profile: ChildProfile | "new") {
     setEditing(profile);
@@ -28,17 +28,20 @@ export default function ChildrenManager({ profiles: children, responsibleId, cre
 
   return <>
     <PageHeading title="Filhos" description="Conheça e personalize o espaço de cada criança. Diferentes interesses, diferentes jeitos de aprender." action={<button ref={addButton} type="button" className={`${buttonClass} shrink-0 self-start`} onClick={() => open("new")}><IconPlus className="size-5" aria-hidden="true" />Adicionar criança</button>} />
+    {created && <p role="status" className="rounded-2xl border border-success/30 bg-success/10 p-4 text-sm font-medium text-text-primary">Perfil adicionado com sucesso. Agora você já pode personalizar os apoios e interesses da criança.</p>}
     {editing && <section className={panelClass} aria-labelledby="child-form-title">
       <h2 id="child-form-title" ref={formHeading} tabIndex={-1} className="font-heading text-2xl outline-none">{profile ? `Editar perfil de ${profile.name}` : "Um novo perfil para sua família"}</h2>
       <p className="mt-2 text-sm text-text-secondary">Preencha apenas o necessário. Interesses e apoios são opcionais.</p>
       <form action={action} key={profile?.id ?? "new"} className="mt-6 space-y-6">
+        <input type="hidden" name="childId" value={profile?.id ?? ""} />
         <fieldset className="space-y-6 disabled:opacity-60">
           <legend className="sr-only">Informações da criança</legend>
           {!profile && <>
           <div className="grid gap-5 sm:grid-cols-[2fr_1fr]">
             <label className="text-sm font-medium">Nome da criança<input autoComplete="off" name="name" required maxLength={100}  className={inputClass} /></label>
-            <label className="text-sm font-medium">Data de nascimento<input name="birthDate" type="date" required className={inputClass} /></label>
+            <label className="text-sm font-medium">Data de nascimento<input name="birthDate" type="date" required min={minBirthDate} max={maxBirthDate} aria-describedby="birth-hint" className={inputClass} /></label>
           </div>
+          <p id="birth-hint" className="text-xs text-text-secondary">A criança deve ter entre 4 e 14 anos.</p>
           <label className="block text-sm font-medium">Interesses<input name="interests" maxLength={100} aria-describedby="interests-hint" className={inputClass} /><span id="interests-hint" className="mt-2 block text-xs font-normal text-text-secondary">Até 100 caracteres.</span></label>
           <label className="block text-sm font-medium">Intervalo configurado<select name="interval" defaultValue="00:15:00" className={inputClass}>{[5, 10, 15, 30].map(minutes => <option key={minutes} value={`00:${String(minutes).padStart(2, "0")}:00`}>{minutes} minutos</option>)}</select></label>
           </>}
@@ -50,7 +53,7 @@ export default function ChildrenManager({ profiles: children, responsibleId, cre
           </fieldset>
           <p className="rounded-2xl bg-primary-light/20 p-4 text-xs leading-relaxed text-text-secondary">Estas escolhas ficam salvas somente neste perfil. A aplicação automática das preferências e dos apoios nos jogos ainda está em desenvolvimento.</p></>}
         </fieldset>
-        <p className="text-sm text-text-secondary">{demo ? "Demonstração local. Os perfis não serão salvos." : message}</p>
+        <p role="status" aria-live="polite" className="min-h-5 text-sm text-text-secondary">{demo ? "Demonstração local. Os perfis não serão salvos." : message}</p>
         <div className="flex flex-wrap gap-3"><button className={buttonClass} type="submit" disabled={demo || pending}>{pending ? "Salvando…" : "Salvar perfil"}</button><button type="button" onClick={close} className="min-h-11 rounded-xl border border-border px-5 py-3 text-sm font-medium hover:bg-background">Cancelar</button></div>
       </form>
     </section>}

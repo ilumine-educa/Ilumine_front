@@ -31,6 +31,17 @@ export default function LessonGame({ map, subject, phase, quiet, sound, largeTex
 
   useEffect(() => () => window.speechSynthesis?.cancel(), []);
 
+  // Quando a narração está ativa, lê a instrução de cada novo desafio.
+  useEffect(() => {
+    if (!spoken || !canSpeak) return;
+    window.speechSynthesis.cancel();
+    const voice = new SpeechSynthesisUtterance(instruction);
+    voice.lang = "pt-BR";
+    voice.rate = 0.85;
+    window.speechSynthesis.speak(voice);
+    return () => window.speechSynthesis.cancel();
+  }, [spoken, canSpeak, instruction]);
+
   function repeat() {
     window.speechSynthesis.cancel();
     const voice = new SpeechSynthesisUtterance(instruction);
@@ -93,7 +104,7 @@ export default function LessonGame({ map, subject, phase, quiet, sound, largeTex
         </p>}
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           {task.kind === "word" ? task.tiles.map((tile, i) =>
-            <button key={tile} className={choice + " disabled:opacity-50"} disabled={!!correct || selected.includes(i)}
+            <button key={`${tile}-${i}`} className={choice + " disabled:opacity-50"} disabled={!!correct || selected.includes(i)}
               onClick={() => {
                 const indexes = [...selected, i];
                 setSelected(indexes);

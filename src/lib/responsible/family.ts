@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import { getDemoFamily, isLocalDemo } from "../demo/local";
+import { isNumericId } from "../auth/validation";
 import { authorized, ApiError } from "./api";
 import type { ChildProfile } from "./types";
 
@@ -11,21 +12,23 @@ type Accessibility = { criancaId: number; fonteAmpliada: boolean; audio: boolean
 
 export const currentId = cache(async () => {
   const me = await authorized<{ responsavelId: string }>("/api/auth/me");
-  if (typeof me.responsavelId !== "string" || !/^\d+$/.test(me.responsavelId)) throw Error("Conta inválida.");
+  if (!isNumericId(me.responsavelId)) throw Error("Conta inválida.");
   return me.responsavelId;
 });
 
 async function childProfile(child: Child, responsibleId: string): Promise<ChildProfile> {
   let preferences: Accessibility | undefined;
-  if (!Number.isSafeInteger(child.id)) throw Error("Perfil infantil inválido.");
+  const childId = Number(child.id);
+  if (!Number.isSafeInteger(childId) || childId <= 0) throw Error("Perfil infantil inválido.");
   try {
-    preferences = await authorized<Accessibility>(`/api/crianca/${child.id}/acessibilidade`);
-    if (preferences.criancaId !== child.id) throw Error("Configurações inválidas.");
+    preferences = await authorized<Accessibility>(`/api/crianca/${childId}/acessibilidade`);
+    // A API pode serializar IDs como número ou string; compara de forma estável.
+    if (String(preferences.criancaId) !== String(childId)) throw Error("Configurações inválidas.");
   } catch (error) {
     if (!(error instanceof ApiError && error.status === 404)) throw error;
   }
   return {
-    id: String(child.id), responsibleId, name: child.nomeCompleto, age: child.idade,
+    id: String(childId), responsibleId, name: child.nomeCompleto, age: child.idade,
     birthDate: child.dataNascimento, interval: child.tempoIntervalo,
     interests: child.gosto ? [child.gosto] : [],
     preferences: { sound: preferences?.audio ?? false, pace: "livre" },

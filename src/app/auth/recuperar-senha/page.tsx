@@ -23,6 +23,7 @@ export default function ForgotPassword() {
         const result = await requestLink(email);
         if (result === "invalid") return setError("Confira o endereço de e-mail.");
         if (result === "error") return setError("Não foi possível solicitar o link. Tente novamente.");
+        if (result.startsWith("Muitas tentativas")) return setError(result);
         setRequest({ email, accepted: result === "accepted" });
         router.push(base + "/verificacao");
       } catch {
@@ -32,7 +33,7 @@ export default function ForgotPassword() {
       }
     }}>
       <AuthField label="E-mail da conta" name="email" type="email" autoComplete="email" placeholder="seuemail@exemplo.com" />
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert" aria-live="polite" className="text-sm font-medium text-error">{error}</p>}
       <button className={button} disabled={busy}>{busy ? "Solicitando…" : "Solicitar recuperação"}</button>
     </form>
     <LoginLink />
