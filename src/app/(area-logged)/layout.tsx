@@ -4,6 +4,7 @@ import { currentId } from "@/src/lib/responsible/family";
 import { isLocalDemo } from "@/src/lib/demo/local";
 
 import DashboardNavbarWrapper from "@/src/components/area-logged/template/dashboardNavbarWrapper";
+import Loading from "./loading";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true },
@@ -14,7 +15,7 @@ interface DashboardLayoutProps {
 }
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
-  return <Suspense fallback={<p role="status" className="p-8 text-center">Carregando seu espaço…</p>}><PrivateArea>{children}</PrivateArea></Suspense>;
+  return <Suspense fallback={<Loading/>}><PrivateArea>{children}</PrivateArea></Suspense>;
 }
 
 async function PrivateArea({ children }: DashboardLayoutProps) {
