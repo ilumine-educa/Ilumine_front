@@ -6,7 +6,7 @@ import FloatingInfoCard from "./floatingInfoCard";
 
 export default function SoluctionDecoration() {
   return (
-    <div className="relative mx-auto w-full max-w-2xl">
+    <div className="relative isolate mx-auto w-full max-w-2xl">
       {/* Brilho de fundo */}
       <div
         className="
@@ -51,7 +51,7 @@ export default function SoluctionDecoration() {
       <svg
         className="
           pointer-events-none absolute
-          -right-3 top-24 z-10
+          -right-3 top-24 -z-10
           h-12 w-12 text-secondary
           animate-[float_4s_ease-in-out_infinite]
         "
@@ -70,7 +70,7 @@ export default function SoluctionDecoration() {
       <svg
         className="
           pointer-events-none absolute
-          -right-5 bottom-16 z-0
+          -right-5 bottom-16 -z-10
           h-24 w-24 text-primary/50
         "
         viewBox="0 0 100 100"
@@ -87,29 +87,6 @@ export default function SoluctionDecoration() {
             />
           )),
         )}
-      </svg>
-
-      {/* Decoração SVG - Curvas */}
-      <svg
-        className="
-          pointer-events-none absolute
-          -left-8 bottom-28 z-10
-          h-32 w-32 text-secondary/60
-        "
-        viewBox="0 0 140 140"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M10 110C30 90 15 55 50 45C80 35 80 10 120 10"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeDasharray="5 7"
-        />
-
-        <circle cx="10" cy="110" r="4" fill="currentColor" />
-        <circle cx="120" cy="10" r="4" fill="currentColor" />
       </svg>
 
       {/* Card superior */}
@@ -135,7 +112,7 @@ export default function SoluctionDecoration() {
       {/* Dispositivos */}
       <div
         className="
-    relative
+    relative z-0
     w-full
     aspect-[9/9]
     max-w-5xl
