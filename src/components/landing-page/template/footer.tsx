@@ -56,11 +56,11 @@ export default function HomeFooter() {
               className="inline-block"
             >
               <Image
-                src="/logo-vertical.png"
-                alt="Ilumine Educa"
+                src="/logo.png"
+                alt="Ilumine"
                 width={160}
-                height={55}
-                className="h-auto w-32 sm:w-36"
+                height={40}
+                className="brand-logo h-auto w-32 sm:w-36"
               />
             </Link>
 

@@ -17,9 +17,14 @@ export function PageHeading({ title, description, action, className = "" }: { ti
   </header>;
 }
 
-export function PreferenceToggle({ name, title, description, defaultChecked }: { name: string; title: string; description: string; defaultChecked: boolean }) {
+type PreferenceToggleProps = { name: string; title: string; description: string } & (
+  { defaultChecked: boolean; checked?: never; onChange?: never } |
+  { defaultChecked?: never; checked: boolean; onChange: (checked: boolean) => void }
+);
+
+export function PreferenceToggle({ name, title, description, defaultChecked, checked, onChange }: PreferenceToggleProps) {
   return <label className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-border p-4">
     <span><span className="block text-sm font-semibold">{title}</span><span className="mt-1 block text-xs leading-relaxed text-text-secondary">{description}</span></span>
-    <input name={name} type="checkbox" defaultChecked={defaultChecked} className="size-5 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" />
+    <input name={name} type="checkbox" defaultChecked={defaultChecked} checked={checked} onChange={onChange && (event => onChange(event.target.checked))} className="size-5 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" />
   </label>;
 }

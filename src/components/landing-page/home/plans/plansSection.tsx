@@ -21,9 +21,9 @@ export default function PlansSection() {
         relative isolate w-full
         overflow-hidden
         bg-surface
-        px-4 py-20
-        sm:px-6 md:py-24
-        max-md:py-14 lg:px-12 lg:py-28
+        px-4 pt-14 pb-12
+        sm:px-6 md:pt-24 md:pb-16
+        lg:px-12 lg:pt-28 lg:pb-20
       "
     >
       {/* Decorações */}

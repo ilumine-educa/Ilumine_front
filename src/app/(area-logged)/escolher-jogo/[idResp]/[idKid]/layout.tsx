@@ -8,7 +8,9 @@ export default async function ChildAreaLayout({ children, params }: { children: 
   const family = await getFamily(idResp);
   const profile = family.children.find(child => child.id === idKid);
   if (!profile) notFound();
-  return <div data-theme={profile.accessibility.darkMode ? "dark" : profile.accessibility.warm ? "warm" : undefined} className={styles.shell} data-large-text={profile.accessibility.largeText} data-high-contrast={profile.accessibility.highContrast} data-reduced-motion={profile.accessibility.reducedMotion}>
+  const { darkMode, warm, largeText, highContrast, reducedMotion } = profile.accessibility;
+  const theme = darkMode ? "dark" : warm ? "warm" : darkMode === false && warm === false ? "cold" : undefined;
+  return <div data-theme={theme} className={`${styles.shell} min-h-[calc(100dvh-5rem)] bg-background text-text-primary`} data-large-text={largeText} data-high-contrast={highContrast} data-reduced-motion={reducedMotion}>
     {children}
   </div>;
 }

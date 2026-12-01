@@ -33,7 +33,7 @@ async function childProfile(child: Child, responsibleId: string): Promise<ChildP
     interests: child.gosto ? [child.gosto] : [],
     preferences: { sound: preferences?.audio ?? false, pace: "livre" },
     accessibility: { largeText: preferences?.fonteAmpliada ?? false, highContrast: false, reducedMotion: false,
-      darkMode: preferences?.darkMode ?? false, warm: preferences?.coresQuentes ?? false },
+      darkMode: preferences ? preferences.darkMode === true : undefined, warm: preferences ? preferences.coresQuentes === true : undefined },
   };
 }
 

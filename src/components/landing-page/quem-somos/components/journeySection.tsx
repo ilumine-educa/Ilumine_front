@@ -1,10 +1,11 @@
 import SectionHeader from "@/src/components/reusable/sectionHeader";
 import { pillars } from "../about.data";
+import { aboutContainer, aboutSectionStart } from "../aboutLayout";
 
 export default function JourneySection() {
   return (
     <section className="bg-background" aria-labelledby="historia">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 md:py-20 lg:px-12">
+      <div className={`${aboutContainer} ${aboutSectionStart} pb-7 md:pb-12 lg:pb-14`}>
         <div className="mx-auto mb-8 max-w-3xl text-center">
           <SectionHeader
             id="historia"

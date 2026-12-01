@@ -52,9 +52,22 @@ export async function saveChild(id: string, _: string, form: FormData) {
       if (!children.some(child => String(child.id) === childId)) return "Perfil indisponível.";
       const theme = form.get("theme");
       if (!["cold", "dark", "warm"].includes(String(theme))) return "Escolha um tema.";
-      await authorized(`/api/crianca/${childId}/acessibilidade`, "PUT", {
-        fonteAmpliada: form.has("largeText"), audio: form.has("sound"), darkMode: theme === "dark", coresQuentes: theme === "warm",
-      });
+      const preferences = {
+        fonteAmpliada: form.has("largeText"),
+        audio: form.has("sound"),
+        darkMode: theme === "dark",
+        coresQuentes: theme === "warm",
+      };
+      const saved = await authorized<typeof preferences & { criancaId: number | string }>(
+        `/api/crianca/${childId}/acessibilidade`, "PUT", preferences,
+      );
+      revalidatePath(`/escolher-jogo/${id}/${childId}`, "layout");
+      if (String(saved?.criancaId) !== childId ||
+          saved.fonteAmpliada !== preferences.fonteAmpliada || saved.audio !== preferences.audio ||
+          saved.darkMode !== preferences.darkMode || saved.coresQuentes !== preferences.coresQuentes) {
+        revalidatePath(`/dashboard/${id}`, "layout");
+        return "A API não confirmou todas as preferências. Reabra o perfil para conferir o que foi salvo.";
+      }
     } else {
       const nomeCompleto = cleanText(form.get("name"), 100);
       const dataNascimento = String(form.get("birthDate") ?? "");

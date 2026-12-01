@@ -19,6 +19,7 @@ type HeroProps = {
   wave?: boolean | "right";
   decorations?: boolean;
   className?: string;
+  contentClassName?: string;
 };
 
 export default function Hero({
@@ -32,6 +33,7 @@ export default function Hero({
   wave = false,
   decorations = true,
   className = "",
+  contentClassName,
 }: HeroProps) {
   return (
     <section
@@ -182,11 +184,10 @@ export default function Hero({
       {/* Conteúdo principal */}
       <div
         className={`
-          relative z-10 mx-auto grid w-full
-          max-w-[100rem] grid-cols-1 items-center
-          gap-10 px-4 sm:px-8
-          ${visual ? "md:grid-cols-[1.1fr_1fr] md:gap-8" : ""}
-          lg:px-12
+          relative z-10
+          ${contentClassName ?? `mx-auto grid w-full max-w-[100rem] grid-cols-1 items-center
+            gap-10 px-4 sm:px-8 lg:px-12
+            ${visual ? "md:grid-cols-[1.1fr_1fr] md:gap-8" : ""}`}
           ${fullHeight ? "min-h-dvh pt-24 pb-28" : ""}
         `}
       >

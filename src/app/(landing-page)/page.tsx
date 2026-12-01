@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { homeFaq } from "@/src/components/landing-page/faq/faqContent";
+import FaqSection from "@/src/components/landing-page/faq/faqSection";
 import BenefitsSection from "@/src/components/landing-page/home/benefits/benefitsSection";
 import CallToActionSection from "@/src/components/landing-page/home/cta/CallToActionSection";
 import ImpactSection from "@/src/components/landing-page/home/impact/impactSection";
@@ -90,6 +92,7 @@ export default function homePage() {
       <ImpactSection />
       <BenefitsSection />
       <PlansSection />
+      <FaqSection items={homeFaq} twoColumns />
       <CallToActionSection />
     </>
   );

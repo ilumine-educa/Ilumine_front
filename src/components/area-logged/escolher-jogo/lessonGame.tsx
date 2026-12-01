@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { IconApple, IconCheck, IconVolume } from "@tabler/icons-react";
 import { disciplines, solution, type Subject } from "@/src/lib/trilha/lessons";
 import { Back, button, pageWidth, panel } from "./childUi";
@@ -11,9 +11,13 @@ const subscribe = () => () => {};
 const hasSpeech = () => "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 const choice = "min-h-14 min-w-16 rounded-xl border-2 border-border bg-surface px-4 py-2 text-2xl font-bold hover:border-primary focus-visible:outline-offset-4";
 
-type Props = { map: string; subject: Subject; phase: number; quiet: boolean; sound: boolean; largeText: boolean };
+type Props = {
+  map: string; subject: Subject; phase: number; quiet: boolean; sound: boolean; largeText: boolean;
+  onCompleteAction?: (answers: string[], startedAt: number, finishedAt: number) => Promise<string | null>;
+  progressUnavailable: boolean;
+};
 
-export default function LessonGame({ map, subject, phase, quiet, sound, largeText }: Props) {
+export default function LessonGame({ map, subject, phase, quiet, sound, largeText, onCompleteAction, progressUnavailable }: Props) {
   const course = disciplines[subject];
   const challenges = course.phases[phase].challenges;
   const [answers, setAnswers] = useState<string[]>([]);
@@ -24,12 +28,20 @@ export default function LessonGame({ map, subject, phase, quiet, sound, largeTex
   const [spoken, setSpoken] = useState(sound);
   const [correct, setCorrect] = useState("");
   const [finished, setFinished] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  const startedAt = useRef<number | null>(null);
+  const attempt = useRef<{ answers: string[]; startedAt: number; finishedAt: number } | null>(null);
+  const savingAttempt = useRef(false);
   const canSpeak = useSyncExternalStore(subscribe, hasSpeech, () => false);
   const task = challenges[answers.length];
   const instruction = task.kind === "word" ? `Monte a palavra ${task.picture}. Toque nas sílabas em ordem.` : "Conte as maçãs. Escolha o número.";
   const last = answers.length + 1 === challenges.length;
 
-  useEffect(() => () => window.speechSynthesis?.cancel(), []);
+  useEffect(() => {
+    startedAt.current ??= Date.now();
+    return () => window.speechSynthesis?.cancel();
+  }, []);
 
   // Quando a narração está ativa, lê a instrução de cada novo desafio.
   useEffect(() => {
@@ -64,12 +76,31 @@ export default function LessonGame({ map, subject, phase, quiet, sound, largeTex
     const results = [...answers, correct];
     if (last) {
       setFinished(true);
+      const finishedAt = Date.now();
+      attempt.current = { answers: results, startedAt: startedAt.current ?? finishedAt, finishedAt };
+      void saveAttempt();
     } else {
       setAnswers(results);
       setSelected([]);
       setMarked([]);
       setCorrect("");
       setFeedback("");
+    }
+  }
+
+  async function saveAttempt() {
+    const data = attempt.current;
+    if (!onCompleteAction || !data || savingAttempt.current) return;
+    savingAttempt.current = true;
+    setSaving(true);
+    setSaveError("");
+    try {
+      setSaveError(await onCompleteAction(data.answers, data.startedAt, data.finishedAt) ?? "");
+    } catch {
+      setSaveError("Não foi possível confirmar o progresso. Tente salvar novamente.");
+    } finally {
+      savingAttempt.current = false;
+      setSaving(false);
     }
   }
 
@@ -81,8 +112,14 @@ export default function LessonGame({ map, subject, phase, quiet, sound, largeTex
       {finished ? <div role="status" className="mt-8 space-y-5">
         <IconCheck aria-hidden className="mx-auto size-14 text-success" />
         <h2 className="text-3xl">Fase concluída!</h2>
-        <p>O registro de progresso ainda não está disponível.</p>
-        <Link href={map} className={button}>Voltar ao mapa</Link>
+        {!onCompleteAction && <p>{progressUnavailable ? "O registro de progresso está indisponível. Esta prática não desbloqueia outras fases." : "Na demonstração, o progresso não é gravado."}</p>}
+        {saving && <p>Salvando progresso…</p>}
+        {saveError && <p role="alert">{saveError}</p>}
+        {onCompleteAction && !saving && !saveError && <p>Seu progresso foi registrado.</p>}
+        <div className="flex flex-wrap justify-center gap-3">
+          {saveError && <button type="button" className={button} onClick={() => void saveAttempt()}>Tentar salvar novamente</button>}
+          {!saving && <Link href={map} className={button} prefetch={false}>Voltar ao mapa</Link>}
+        </div>
       </div> : <>
         <div aria-live="polite" className="my-5">
           <p className="text-sm">Desafio {answers.length + 1} de {challenges.length}</p>

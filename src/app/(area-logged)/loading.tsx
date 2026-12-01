@@ -1,27 +1,25 @@
 import Image from "next/image";
+import styles from "./loading.module.css";
 
-export default function Loading() {
+export default function Loading({ fullScreen = false }: { fullScreen?: boolean }) {
   return (
-    <div className="flex min-h-[70vh] w-full flex-col items-center justify-center gap-6 bg-surface">
-      {/* Logo animada */}
-      <div className="animate-pulse">
+    <div data-area-loading className={`flex w-full flex-col items-center justify-center gap-6 bg-surface px-4 py-8 text-center sm:gap-7 ${fullScreen ? "min-h-dvh" : ""}`}>
         <Image
           src="/logo.png"
           alt="Ilumine"
-          width={180}
-          height={62}
+          width={208}
+          height={72}
           priority
-          className="h-auto w-36 sm:w-44"
+          className="brand-logo h-auto w-40 sm:w-48 lg:w-52"
         />
-      </div>
 
       {/* Indicador */}
-      <div className="flex flex-col items-center gap-3">
-        <div className="h-1.5 w-32 overflow-hidden rounded-full bg-border">
-          <div className="h-full w-1/2 animate-[loading_1.5s_ease-in-out_infinite] rounded-full bg-primary" />
+      <div className="flex flex-col items-center gap-4">
+        <div aria-hidden="true" className="h-2 w-40 overflow-hidden rounded-full bg-border sm:w-48">
+          <div className={`${styles.bar} h-full w-1/2 rounded-full bg-primary`} />
         </div>
 
-        <p role="status" className="text-sm font-medium text-text-secondary">
+        <p role="status" className="text-base font-medium text-text-secondary sm:text-lg">
           Carregando seu espaço…
         </p>
       </div>

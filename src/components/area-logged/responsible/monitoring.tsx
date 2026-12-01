@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useTransition } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   IconActivity,
   IconArrowRight,
@@ -11,27 +12,55 @@ import {
   IconInfoCircle,
 } from "@tabler/icons-react";
 import type { ChildProfile } from "@/src/lib/responsible/types";
+import type { MonitoringData, MonitoringDay, MonitoringPeriod } from "@/src/lib/responsible/monitoringTypes";
 import { PageHeading, buttonClass, inputClass, panelClass } from "./dashboardUi";
 
 const indicators = [
-  { title: "Atividades realizadas", icon: IconActivity, color: "bg-success/10 text-success", note: "As descobertas terão seu espaço aqui." },
-  { title: "Tempo de uso", icon: IconClock, color: "bg-primary-light/30 text-primary", note: "Ainda não há duração registrada." },
-  { title: "Dias com atividade", icon: IconCalendar, color: "bg-secondary-light/40 text-secondary-ink", note: "Cada dia é uma nova oportunidade." },
+  { title: "Atividades realizadas", icon: IconActivity, color: "bg-success/10 text-success", note: "Tentativas concluídas no período." },
+  { title: "Tempo de uso", icon: IconClock, color: "bg-primary-light/30 text-primary", note: "Tempo registrado nas atividades, descontadas as pausas." },
+  { title: "Dias com atividade", icon: IconCalendar, color: "bg-secondary-light/40 text-secondary-ink", note: "Dias com pelo menos uma atividade concluída." },
 ];
 
-export default function Monitoring({ profiles: children, responsibleId, today }: { profiles: ChildProfile[]; responsibleId: number; today: string }) {
-  const [selectedId, setSelectedId] = useState(children[0]?.id ?? "");
-  const [period, setPeriod] = useState("7");
-  // Se a lista mudar (criança removida), cai para o primeiro perfil válido.
-  const childId = children.some((item) => item.id === selectedId)
-    ? selectedId
-    : children[0]?.id ?? "";
+const unavailableMessage = {
+  "no-child": "Cadastre uma criança para consultar seus registros.",
+  demo: "O monitoramento de atividades está indisponível na demonstração.",
+  unavailable: "Não foi possível consultar o monitoramento agora.",
+  "history-limit": "O histórico excede o limite de consulta. Os totais do período estão indisponíveis.",
+};
+
+function formatDuration(seconds: number) {
+  if (seconds > 0 && seconds < 1) return "Menos de 1 s";
+  const duration = Math.floor(seconds);
+  const hours = Math.floor(duration / 3600);
+  const minutes = Math.floor(duration / 60) % 60;
+  const remaining = duration % 60;
+  return [hours && `${hours} h`, minutes && `${minutes} min`, remaining && `${remaining} s`].filter(Boolean).join(" ") || "0 s";
+}
+
+export default function Monitoring({ profiles: children, responsibleId, childId, period, days, data }: {
+  profiles: Pick<ChildProfile, "id" | "name" | "age">[];
+  responsibleId: number;
+  childId: string;
+  period: MonitoringPeriod;
+  days: MonitoringDay[];
+  data: MonitoringData;
+}) {
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
   const child = children.find((item) => item.id === childId);
-  const days = Array.from({ length: 7 }, (_, index) => {
-    const date = new Date(`${today}T12:00:00`);
-    date.setDate(date.getDate() - 6 + index);
-    return { label: date.toLocaleDateString("pt-BR", { weekday: "short" }), date: date.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) };
-  });
+  const ready = data.status === "ready" ? data : null;
+  const values = ready
+    ? [ready.activityCount, ready.totalSeconds === null ? null : formatDuration(ready.totalSeconds), Object.keys(ready.countsByDay).length]
+    : [null, null, null];
+  const statusText = data.status === "ready"
+    ? data.activityCount ? `Últimos ${period} dias` : `Sem registros nos últimos ${period} dias`
+    : unavailableMessage[data.status];
+
+  function changeFilters(selectedId: string, selectedPeriod: MonitoringPeriod, page = 1) {
+    const filters = new URLSearchParams({ crianca: selectedId, periodo: selectedPeriod });
+    if (page > 1) filters.set("pagina", String(page));
+    startTransition(() => router.replace(`/dashboard/${responsibleId}?${filters}`, { scroll: false }));
+  }
   return (
     <div className="space-y-5 sm:space-y-6">
       <PageHeading
@@ -55,8 +84,8 @@ export default function Monitoring({ profiles: children, responsibleId, today }:
             <select
               id="monitor-child"
               value={childId}
-              disabled={!children.length}
-              onChange={(event) => setSelectedId(event.target.value)}
+              disabled={pending || !children.length}
+              onChange={(event) => changeFilters(event.target.value, period)}
               className={`${inputClass} min-h-11`}
             >
               {!children.length && <option value="">Nenhuma criança cadastrada</option>}
@@ -70,7 +99,8 @@ export default function Monitoring({ profiles: children, responsibleId, today }:
             <select
               id="monitor-period"
               value={period}
-              onChange={(event) => setPeriod(event.target.value)}
+              disabled={pending || !children.length}
+              onChange={(event) => changeFilters(childId, event.target.value === "30" ? "30" : "7")}
               className={`${inputClass} min-h-11`}
             >
               <option value="7">Últimos 7 dias</option>
@@ -81,16 +111,18 @@ export default function Monitoring({ profiles: children, responsibleId, today }:
 
         <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-primary-light/20 px-3 py-2.5 text-text-secondary">
           <IconInfoCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
-          <p className="text-sm leading-relaxed">
-            A coleta de atividades e tempo de uso ainda não está integrada. Nenhum resultado é estimado ou gerado automaticamente. O gráfico de rotina exibe sempre os últimos 7 dias.
+          <p className="text-sm leading-relaxed" role="status">
+            {pending
+              ? "Carregando registros…"
+              : "Os indicadores e o histórico usam a data de conclusão. A rotina exibe sempre os últimos 7 dias, no horário de Brasília."}
           </p>
         </div>
       </section>
 
       <section aria-labelledby="monitor-indicators-title">
         <h2 id="monitor-indicators-title" className="mb-3 font-heading text-xl sm:text-2xl">Indicadores</h2>
-        <div className="grid gap-3 md:grid-cols-3 sm:gap-4" aria-live="polite">
-          {indicators.map(({ title, icon: Icon, color, note }) => (
+        <div className="grid gap-3 md:grid-cols-3 sm:gap-4" aria-live="polite" aria-busy={pending}>
+          {indicators.map(({ title, icon: Icon, color, note }, index) => (
             <article key={title} className={`${panelClass} flex min-w-0 flex-col`}>
               <div className="flex items-start justify-between gap-3">
                 <h3 className="pt-1 font-semibold leading-snug">{title}</h3>
@@ -98,8 +130,8 @@ export default function Monitoring({ profiles: children, responsibleId, today }:
                   <Icon aria-hidden="true" className="size-5" stroke={1.7} />
                 </span>
               </div>
-              <p aria-hidden="true" className="mt-1 font-heading text-3xl leading-tight">—</p>
-              <p className="mt-1 text-sm font-medium text-text-secondary">Sem registros nos últimos {period} dias</p>
+              <p aria-hidden={values[index] === null} className="mt-1 font-heading text-3xl leading-tight">{values[index] ?? "—"}</p>
+              <p className="mt-1 text-sm font-medium text-text-secondary">{ready && values[index] === null ? "Duração incompleta no histórico" : statusText}</p>
               <p className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-text-secondary">{note}</p>
             </article>
           ))}
@@ -107,7 +139,7 @@ export default function Monitoring({ profiles: children, responsibleId, today }:
       </section>
 
       <div className="grid gap-5 2xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        <section className={panelClass} aria-labelledby="week-title">
+        <section className={panelClass} aria-labelledby="week-title" aria-busy={pending}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="week-title" className="font-heading text-xl sm:text-2xl">Rotina da semana</h2>
             <p className="rounded-lg bg-surface-secondary px-2.5 py-1 text-xs font-medium text-text-secondary">
@@ -116,10 +148,10 @@ export default function Monitoring({ profiles: children, responsibleId, today }:
           </div>
           <ol className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-7">
             {days.map((day) => (
-              <li key={day.date} className="grid min-w-0 justify-items-center gap-1 rounded-xl border border-border bg-background px-1 py-2.5 text-center">
+              <li key={day.key} className="grid min-w-0 justify-items-center gap-1 rounded-xl border border-border bg-background px-1 py-2.5 text-center">
                 <span className="text-xs font-semibold text-text-secondary">{day.label}</span>
-                <span aria-hidden="true" className="leading-none text-text-secondary">—</span>
-                <span className="sr-only">Sem registros</span>
+                <span aria-hidden="true" className="leading-none text-text-secondary">{ready ? ready.countsByDay[day.key] ?? 0 : "—"}</span>
+                <span className="sr-only">{ready ? `${ready.countsByDay[day.key] ?? 0} atividades concluídas` : "Registros indisponíveis"}</span>
                 <span className="text-xs tabular-nums text-text-secondary">{day.date}</span>
               </li>
             ))}
@@ -129,7 +161,7 @@ export default function Monitoring({ profiles: children, responsibleId, today }:
           </p>
         </section>
 
-        <section className={panelClass} aria-labelledby="history-title">
+        <section className={panelClass} aria-labelledby="history-title" aria-busy={pending}>
           <h2 id="history-title" className="font-heading text-xl sm:text-2xl">Histórico de atividades</h2>
           <div className="mt-4 flex flex-wrap items-start gap-3 rounded-2xl border border-border bg-background p-4 sm:gap-4">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-light/30 text-primary">
@@ -137,13 +169,43 @@ export default function Monitoring({ profiles: children, responsibleId, today }:
             </span>
             <div className="min-w-0 flex-1 basis-32">
               <h3 className="font-semibold [overflow-wrap:anywhere]">
-                {child ? `O espaço de ${child.name} está pronto` : "Vamos conhecer sua família?"}
+                {child ? `Registros de ${child.name}` : "Vamos conhecer sua família?"}
               </h3>
               <p className="mt-1 text-sm leading-relaxed text-text-secondary">
                 {child
-                  ? "Você já pode acessar a atividade de comunicação. O registro automático do histórico será disponibilizado em uma próxima etapa."
+                  ? statusText
                   : "Adicione uma criança para organizar seu perfil, interesses e preferências."}
               </p>
+              {ready && ready.history.length > 0 && (
+                <>
+                  <ul className="mt-3 divide-y divide-border">
+                    {ready.history.map((item) => (
+                      <li key={item.id} className="py-2 text-sm first:pt-0">
+                        <p className="font-medium [overflow-wrap:anywhere]">{item.name}</p>
+                        <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-text-secondary">
+                          <time dateTime={item.finishedAt}>{item.dateLabel}</time>
+                          <span>{item.seconds === null ? "Duração indisponível" : formatDuration(item.seconds)}</span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                  {ready.historyPages > 1 && (
+                    <nav aria-label="Páginas do histórico" className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                      <button type="button" className="min-h-11 rounded-lg border border-border px-2 disabled:opacity-50"
+                        disabled={pending || ready.historyPage === 1}
+                        onClick={() => changeFilters(childId, period, ready.historyPage - 1)}>
+                        Anterior
+                      </button>
+                      <span>Página {ready.historyPage} de {ready.historyPages}</span>
+                      <button type="button" className="min-h-11 rounded-lg border border-border px-2 disabled:opacity-50"
+                        disabled={pending || ready.historyPage === ready.historyPages}
+                        onClick={() => changeFilters(childId, period, ready.historyPage + 1)}>
+                        Próxima
+                      </button>
+                    </nav>
+                  )}
+                </>
+              )}
               <Link
                 className={`${buttonClass} mt-4 max-w-full text-center`}
                 href={child

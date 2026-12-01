@@ -1,5 +1,6 @@
 
 import CurrentYear from "@/src/components/reusable/data/currentYear";
+import LumeChat from "@/src/components/lume/lumeChat";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -74,6 +75,7 @@ export default function AuthLayout({
 
         </section>
       </div>
+      <LumeChat context="visitor" />
     </main>
   );
 }

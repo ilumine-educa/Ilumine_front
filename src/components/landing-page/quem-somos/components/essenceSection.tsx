@@ -1,4 +1,5 @@
 import SectionHeader from "@/src/components/reusable/sectionHeader";
+import { aboutContainer, aboutSectionEnd, aboutTwoColumns } from "../aboutLayout";
 
 export default function EssenceSection() {
   return (
@@ -6,8 +7,8 @@ export default function EssenceSection() {
       id="sobre"
       className="bg-surface"
     >
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 md:py-20 lg:px-12">
-        <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
+      <div className={`${aboutContainer} ${aboutSectionEnd} pt-12 md:pt-16 lg:pt-20`}>
+        <div className={aboutTwoColumns}>
           <div>
             <SectionHeader
               label="Nossa essência"

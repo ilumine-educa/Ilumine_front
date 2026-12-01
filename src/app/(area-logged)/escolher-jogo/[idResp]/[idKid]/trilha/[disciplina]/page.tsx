@@ -23,10 +23,11 @@ export default async function MapPage({ params }: PageProps<"/escolher-jogo/[idR
         <header className="rounded-3xl border border-border bg-primary-light/35 p-6 sm:p-8">
           <h1 className="text-4xl sm:text-5xl">{course.name}</h1>
           <p className="my-3 text-lg">{course.game}</p>
+          {completed === null ? <p className="text-sm font-semibold">Progresso indisponível. A primeira fase pode ser praticada sem registro.</p> :
           <label className="flex max-w-md flex-wrap items-center gap-3 text-sm font-semibold">
             {completed} de {total} fases concluídas
             <progress value={completed} max={total} className="h-3 w-36 accent-primary" />
-          </label>
+          </label>}
         </header>
         {course.units.map((unit, index) => <section key={unit} className={panel}>
           <div className="flex items-center gap-3">
@@ -36,13 +37,13 @@ export default async function MapPage({ params }: PageProps<"/escolher-jogo/[idR
           <ol start={index * 2 + 1} className="mx-auto mt-6 max-w-xl space-y-3 border-l-4 border-dashed border-primary-light pl-3 sm:pl-6">
             {course.phases.slice(index * 2, index * 2 + 2).map((phase, step) => {
               const number = index * 2 + step;
-              const locked = number > completed;
-              const done = number < completed;
+              const locked = number > (completed ?? 0);
+              const done = completed !== null && number < completed;
               const Icon = locked ? IconLock : done ? IconCheck : IconPlayerPlay;
               const content = <>
                 <span className="grid size-12 shrink-0 place-items-center rounded-full bg-surface shadow-sm"><Icon aria-hidden /></span>
                 <span><strong className="block">Fase {number + 1} · {phase.label}</strong>
-                  <span className="text-sm">{locked ? "Conclua a fase anterior" : done ? "Concluída · Jogar de novo" : "Começar fase"}</span>
+                  <span className="text-sm">{locked ? completed === null ? "Progresso indisponível" : "Conclua a fase anterior" : done ? "Concluída · Jogar de novo" : "Começar fase"}</span>
                 </span>
               </>;
               const style = "flex items-center gap-3 rounded-2xl border border-border p-3 sm:p-4 ";

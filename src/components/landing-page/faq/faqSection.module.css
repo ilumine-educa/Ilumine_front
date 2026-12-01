@@ -1,0 +1,28 @@
+.question {
+  list-style: none;
+}
+
+.question::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    .item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      interpolate-size: allow-keywords;
+      transition:
+        block-size 200ms ease,
+        opacity 160ms ease,
+        content-visibility 200ms allow-discrete;
+    }
+
+    .item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+      overflow: visible;
+    }
+  }
+}

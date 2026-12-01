@@ -8,15 +8,23 @@ import type { ChildProfile } from "@/src/lib/responsible/types";
 import { PageHeading, PreferenceToggle, buttonClass, inputClass, panelClass } from "./dashboardUi";
 
 export default function ChildrenManager({ profiles: children, responsibleId, createInitially, created, demo, minBirthDate, maxBirthDate }: { demo: boolean; profiles: ChildProfile[]; responsibleId: number; createInitially: boolean; created: boolean; minBirthDate: string; maxBirthDate: string }) {
-  const [editing, setEditing] = useState<ChildProfile | "new" | null>(createInitially ? "new" : null);
+  const [editing, setEditing] = useState<string | null>(createInitially ? "new" : null);
+  const [largeText, setLargeText] = useState(false);
+  const [sound, setSound] = useState(false);
+  const [theme, setTheme] = useState("cold");
   const formHeading = useRef<HTMLHeadingElement>(null);
   const addButton = useRef<HTMLButtonElement>(null);
-  const profile = editing && editing !== "new" ? editing : undefined;
+  const profile = children.find((item) => item.id === editing);
 
   const [message, action, pending] = useActionState(saveChild.bind(null, String(responsibleId)), "");
 
   function open(profile: ChildProfile | "new") {
-    setEditing(profile);
+    setEditing(profile === "new" ? "new" : profile.id);
+    if (profile !== "new") {
+      setLargeText(profile.accessibility.largeText);
+      setSound(profile.preferences.sound);
+      setTheme(profile.accessibility.darkMode ? "dark" : profile.accessibility.warm ? "warm" : "cold");
+    }
     // O formulário fica na própria página, com foco no título ao abrir.
     requestAnimationFrame(() => formHeading.current?.focus());
   }
@@ -29,12 +37,12 @@ export default function ChildrenManager({ profiles: children, responsibleId, cre
   return <>
     <PageHeading title="Filhos" description="Conheça e personalize o espaço de cada criança. Diferentes interesses, diferentes jeitos de aprender." action={<button ref={addButton} type="button" className={`${buttonClass} shrink-0 self-start`} onClick={() => open("new")}><IconPlus className="size-5" aria-hidden="true" />Adicionar criança</button>} />
     {created && <p role="status" className="rounded-2xl border border-success/30 bg-success/10 p-4 text-sm font-medium text-text-primary">Perfil adicionado com sucesso. Agora você já pode personalizar os apoios e interesses da criança.</p>}
-    {editing && <section className={panelClass} aria-labelledby="child-form-title">
+    {(editing === "new" || profile) && <section className={panelClass} aria-labelledby="child-form-title">
       <h2 id="child-form-title" ref={formHeading} tabIndex={-1} className="font-heading text-2xl outline-none">{profile ? `Editar perfil de ${profile.name}` : "Um novo perfil para sua família"}</h2>
       <p className="mt-2 text-sm text-text-secondary">Preencha apenas o necessário. Interesses e apoios são opcionais.</p>
       <form action={action} key={profile?.id ?? "new"} className="mt-6 space-y-6">
         <input type="hidden" name="childId" value={profile?.id ?? ""} />
-        <fieldset className="space-y-6 disabled:opacity-60">
+        <fieldset disabled={pending} className="space-y-6 disabled:opacity-60">
           <legend className="sr-only">Informações da criança</legend>
           {!profile && <>
           <div className="grid gap-5 sm:grid-cols-[2fr_1fr]">
@@ -47,11 +55,11 @@ export default function ChildrenManager({ profiles: children, responsibleId, cre
           </>}
           {profile && <>
           <fieldset className="space-y-3"><legend className="mb-3 font-heading text-xl">Apoios de acessibilidade</legend>
-            <PreferenceToggle name="largeText" title="Texto ampliado" description="Preferência por letras maiores." defaultChecked={profile?.accessibility.largeText ?? false} />
-            <PreferenceToggle name="sound" title="Áudio nas atividades" description="Ativar apoio sonoro quando disponível." defaultChecked={profile.preferences.sound} />
-            <label className="block text-sm font-medium">Tema<select name="theme" defaultValue={profile.accessibility.darkMode ? "dark" : profile.accessibility.warm ? "warm" : "cold"} className={inputClass}><option value="cold">Tons frios</option><option value="warm">Tons quentes</option><option value="dark">Modo escuro</option></select></label>
+            <PreferenceToggle name="largeText" title="Texto ampliado" description="Preferência por letras maiores." checked={largeText} onChange={setLargeText} />
+            <PreferenceToggle name="sound" title="Áudio nas atividades" description="Ativar a narração nas fases que oferecem esse recurso." checked={sound} onChange={setSound} />
+            <label className="block text-sm font-medium">Tema<select name="theme" value={theme} onChange={(event) => setTheme(event.target.value)} className={inputClass}><option value="cold">Tons frios</option><option value="warm">Tons quentes</option><option value="dark">Modo escuro</option></select></label>
           </fieldset>
-          <p className="rounded-2xl bg-primary-light/20 p-4 text-xs leading-relaxed text-text-secondary">Estas escolhas ficam salvas somente neste perfil. A aplicação automática das preferências e dos apoios nos jogos ainda está em desenvolvimento.</p></>}
+          <p className="rounded-2xl bg-primary-light/20 p-4 text-xs leading-relaxed text-text-secondary">O tema e o texto ampliado se aplicam à área infantil deste perfil. A narração depende do jogo e do navegador.</p></>}
         </fieldset>
         <p role="status" aria-live="polite" className="min-h-5 text-sm text-text-secondary">{demo ? "Demonstração local. Os perfis não serão salvos." : message}</p>
         <div className="flex flex-wrap gap-3"><button className={buttonClass} type="submit" disabled={demo || pending}>{pending ? "Salvando…" : "Salvar perfil"}</button><button type="button" onClick={close} className="min-h-11 rounded-xl border border-border px-5 py-3 text-sm font-medium hover:bg-background">Cancelar</button></div>
