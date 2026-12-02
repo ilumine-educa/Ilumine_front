@@ -15,7 +15,7 @@ export default function SolutionSection() {
       {/* Decoração superior */}
       <svg
         className="
-          pointer-events-none absolute inset-x-0 top-[-1px]
+          pointer-events-none absolute inset-x-0 top-px
           z-0 h-[clamp(3rem,7vw,10rem)]
           w-full max-md:h-6 rotate-180 scale-x-[-1]
         "

@@ -166,18 +166,18 @@ export default function LumeChat({
               </p>
               {turns.map((turn, index) => (
                 <div key={index} className="space-y-3">
-                  <p className="ml-auto max-w-[88%] whitespace-pre-wrap rounded-2xl bg-primary-light/40 px-3.5 py-3 text-sm leading-relaxed [overflow-wrap:anywhere]">
+                  <p className="ml-auto max-w-[88%] whitespace-pre-wrap rounded-2xl bg-primary-light/40 px-3.5 py-3 text-sm leading-relaxed wrap-anywhere">
                     <span className="sr-only">Você: </span>
                     {turn.question}
                   </p>
-                  <p className="mr-auto max-w-[95%] whitespace-pre-wrap rounded-2xl bg-surface-secondary px-3.5 py-3 text-sm leading-relaxed [overflow-wrap:anywhere]">
+                  <p className="mr-auto max-w-[95%] whitespace-pre-wrap rounded-2xl bg-surface-secondary px-3.5 py-3 text-sm leading-relaxed wrap-anywhere">
                     <span className="sr-only">Lume: </span>
                     {turn.answer}
                   </p>
                 </div>
               ))}
               {pending && draft.trim() && (
-                <p className="ml-auto max-w-[88%] whitespace-pre-wrap rounded-2xl bg-primary-light/40 px-3.5 py-3 text-sm leading-relaxed [overflow-wrap:anywhere]">
+                <p className="ml-auto max-w-[88%] whitespace-pre-wrap rounded-2xl bg-primary-light/40 px-3.5 py-3 text-sm leading-relaxed wrap-anywhere">
                   <span className="sr-only">Você: </span>
                   {draft.trim()}
                 </p>

@@ -114,7 +114,7 @@ export default function SoluctionDecoration() {
         className="
     relative z-0
     w-full
-    aspect-[9/9]
+    aspect-9/9
     max-w-5xl
   "
       >

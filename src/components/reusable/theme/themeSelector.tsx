@@ -137,7 +137,7 @@ export default function ThemeSelector({ floating = false }: { floating?: boolean
         role="menu"
         aria-label="Temas"
         className={`
-          z-[60]
+          z-60
           rounded-2xl border border-border
           bg-surface p-2 shadow-lg
           transition-all duration-200
