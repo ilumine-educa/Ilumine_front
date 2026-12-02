@@ -103,8 +103,8 @@ export default function PricingCard({ plan, index, billingPeriod = "monthly" }: 
                 className="
                   mt-0.5 flex h-5 w-5 shrink-0
                   items-center justify-center
-                  rounded-full bg-[#279B58]/10
-                  text-[#279B58]
+                  rounded-full bg-success/10
+                  text-success
                 "
               >
                 <IconCheck size={14} stroke={2.5} />

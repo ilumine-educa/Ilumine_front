@@ -2,6 +2,21 @@
   --corner-size: clamp(180px, 18vw, 460px);
 }
 
+@media (width >= 48rem) and (height < 48rem) {
+  .hero {
+    --hero-top: clamp(6rem, 16dvh, 7rem);
+    --hero-bottom: clamp(3rem, 8dvh, 5rem);
+  }
+
+  .hero > div {
+    padding-block: var(--hero-top) var(--hero-bottom);
+  }
+
+  .visual {
+    max-inline-size: max(16rem, calc((100dvh - var(--hero-top) - var(--hero-bottom)) * 1.05));
+  }
+}
+
 /* Contornos orgânicos ficam em CSS; layout e responsividade usam Tailwind. */
 .hero::before,
 .hero::after {

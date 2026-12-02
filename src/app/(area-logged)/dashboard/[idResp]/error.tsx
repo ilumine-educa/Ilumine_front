@@ -33,11 +33,11 @@ export default function DashboardError({
       <div className="flex w-full max-w-md flex-col items-center text-center">
 
         {/* Ícone */}
-        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-500/10">
+        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-error/10">
           <IconAlertCircle
             size={34}
             stroke={1.7}
-            className="text-red-500"
+            className="text-error"
           />
         </div>
 

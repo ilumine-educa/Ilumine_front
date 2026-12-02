@@ -68,7 +68,7 @@ export default function homePage() {
           },
         ]}
         visual={
-          <div className="relative isolate mx-auto aspect-[1.05] w-full">
+          <div className={`${styles.visual} relative isolate mx-auto aspect-[1.05] w-full`}>
             {/* Forma decorativa */}
             <div className={styles.blueShape} aria-hidden="true" />
 

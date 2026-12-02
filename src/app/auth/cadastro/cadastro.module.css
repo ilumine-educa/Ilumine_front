@@ -21,3 +21,38 @@
     margin-bottom: 0.25rem;
   }
 }
+
+@media (width >= 48rem) and (height < 52rem) {
+  section:has(.form) {
+    padding-block: 1rem;
+  }
+
+  .intro,
+  .signin,
+  .homeLink {
+    margin-block: 0.75rem;
+  }
+
+  .signin {
+    margin-block-end: 0;
+    padding-block-start: 0.75rem;
+  }
+
+  .form {
+    display: flex;
+    gap: 0.625rem;
+  }
+
+  .form > * {
+    margin-block: 0;
+  }
+
+  .form label[for] {
+    margin-block-end: 0.25rem;
+  }
+
+  .form > [role="status"]:empty {
+    min-block-size: 0;
+    margin-block-start: -0.625rem;
+  }
+}

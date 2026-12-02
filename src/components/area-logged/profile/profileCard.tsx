@@ -116,7 +116,7 @@ export default function ProfileCard({
               <Link
                 href={auxiliaryLink.href}
                 onClick={(event) => event.stopPropagation()}
-                className="mt-2 flex min-h-11 items-center justify-center rounded-xl border border-white/40 px-3 text-center text-sm font-semibold text-text-inverse underline-offset-4 hover:underline"
+                className="mt-2 flex min-h-11 items-center justify-center rounded-xl border border-text-inverse/40 px-3 text-center text-sm font-semibold text-text-inverse underline-offset-4 hover:underline"
               >
                 {auxiliaryLink.label}
               </Link>
@@ -127,7 +127,7 @@ export default function ProfileCard({
         {/* Indicador de navegação */}
         <IconChevronRight
           size={100}
-          className={`hidden shrink-0 text-text-inverse/60 transition-transform group-sm:hover:translate-x-2 xl:block`}
+          className={`hidden shrink-0 text-text-inverse/60 transition-transform group-sm:hover:translate-x-2 xl:block xl:[@media(height<48rem)]:size-20`}
         />
       </div>
     </>

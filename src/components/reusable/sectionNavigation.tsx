@@ -40,7 +40,7 @@ export default function SectionNavigation({
                 rounded-lg px-3 py-2.5
                 text-sm text-text-secondary
                 transition-colors
-                hover:bg-primary-light hover:text-primary
+                hover:bg-primary-light hover:text-on-primary-light
               "
             >
               <span>{item.label}</span>

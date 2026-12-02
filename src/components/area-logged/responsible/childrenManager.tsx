@@ -40,18 +40,22 @@ export default function ChildrenManager({ profiles: children, responsibleId, cre
     {(editing === "new" || profile) && <section className={panelClass} aria-labelledby="child-form-title">
       <h2 id="child-form-title" ref={formHeading} tabIndex={-1} className="font-heading text-2xl outline-none">{profile ? `Editar perfil de ${profile.name}` : "Um novo perfil para sua família"}</h2>
       <p className="mt-2 text-sm text-text-secondary">Preencha apenas o necessário. Interesses e apoios são opcionais.</p>
-      <form action={action} key={profile?.id ?? "new"} className="mt-6 space-y-6">
+      <form action={action} key={profile?.id ?? "new"} className="mt-6 space-y-6 lg:[@media(height<48rem)]:mt-4 lg:[@media(height<48rem)]:space-y-4">
         <input type="hidden" name="childId" value={profile?.id ?? ""} />
-        <fieldset disabled={pending} className="space-y-6 disabled:opacity-60">
+        <fieldset disabled={pending} className="space-y-6 disabled:opacity-60 lg:[@media(height<48rem)]:space-y-4">
           <legend className="sr-only">Informações da criança</legend>
           {!profile && <>
-          <div className="grid gap-5 sm:grid-cols-[2fr_1fr]">
+          <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <label className="text-sm font-medium">Nome da criança<input autoComplete="off" name="name" required maxLength={100}  className={inputClass} /></label>
-            <label className="text-sm font-medium">Data de nascimento<input name="birthDate" type="date" required min={minBirthDate} max={maxBirthDate} aria-describedby="birth-hint" className={inputClass} /></label>
+            <div>
+              <label className="block text-sm font-medium">Data de nascimento<input name="birthDate" type="date" required min={minBirthDate} max={maxBirthDate} aria-describedby="birth-hint" className={inputClass} /></label>
+              <p id="birth-hint" className="mt-2 text-xs text-text-secondary">A criança deve ter entre 4 e 14 anos.</p>
+            </div>
           </div>
-          <p id="birth-hint" className="text-xs text-text-secondary">A criança deve ter entre 4 e 14 anos.</p>
-          <label className="block text-sm font-medium">Interesses<input name="interests" maxLength={100} aria-describedby="interests-hint" className={inputClass} /><span id="interests-hint" className="mt-2 block text-xs font-normal text-text-secondary">Até 100 caracteres.</span></label>
-          <label className="block text-sm font-medium">Intervalo configurado<select name="interval" defaultValue="00:15:00" className={inputClass}>{[5, 10, 15, 30].map(minutes => <option key={minutes} value={`00:${String(minutes).padStart(2, "0")}:00`}>{minutes} minutos</option>)}</select></label>
+          <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <label className="block text-sm font-medium">Interesses<input name="interests" maxLength={100} aria-describedby="interests-hint" className={inputClass} /><span id="interests-hint" className="mt-2 block text-xs font-normal text-text-secondary">Até 100 caracteres.</span></label>
+            <label className="block text-sm font-medium">Intervalo configurado<select name="interval" defaultValue="00:15:00" className={inputClass}>{[5, 10, 15, 30].map(minutes => <option key={minutes} value={`00:${String(minutes).padStart(2, "0")}:00`}>{minutes} minutos</option>)}</select></label>
+          </div>
           </>}
           {profile && <>
           <fieldset className="space-y-3"><legend className="mb-3 font-heading text-xl">Apoios de acessibilidade</legend>

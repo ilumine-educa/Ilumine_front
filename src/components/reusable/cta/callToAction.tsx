@@ -187,7 +187,7 @@ export default function CallToAction({
               gap-2 rounded-full bg-white px-6 py-3
               text-sm font-bold text-panel
               shadow-lg transition-all duration-300
-              hover:-translate-y-1 hover:bg-white/90
+              hover:-translate-y-1 hover:bg-white
               focus-visible:outline-2 focus-visible:outline-offset-4
               focus-visible:outline-white
             "
@@ -204,11 +204,11 @@ export default function CallToAction({
               rel={secondaryAction.newTab ? "noopener noreferrer" : undefined}
               className="
                 inline-flex min-h-11 items-center justify-center
-                gap-2 rounded-full border border-white/30
-                bg-white/10 px-6 py-3
+                gap-2 rounded-full border border-white/50
+                bg-black/10 px-6 py-3
                 text-sm font-bold text-white
                 transition-all duration-300
-                hover:-translate-y-1 hover:bg-white/20
+                hover:-translate-y-1 hover:bg-black/20
                 focus-visible:outline-2 focus-visible:outline-offset-4
                 focus-visible:outline-white
               "

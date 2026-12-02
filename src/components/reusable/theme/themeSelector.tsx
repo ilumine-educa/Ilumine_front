@@ -214,7 +214,7 @@ export default function ThemeSelector({ floating = false }: { floating?: boolean
                 {active && (
                   <IconCheck
                     size={19}
-                    className="shrink-0 text-primary"
+                    className="shrink-0 text-on-primary-light"
                   />
                 )}
               </button>

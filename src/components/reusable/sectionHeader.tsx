@@ -46,7 +46,7 @@ export default function SectionHeader({
             rounded-full bg-primary-light
             px-4 py-2
             text-xs font-semibold uppercase
-            tracking-wider text-primary
+            tracking-wider text-on-primary-light
           "
         >
           {icon}

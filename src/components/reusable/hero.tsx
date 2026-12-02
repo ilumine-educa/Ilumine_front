@@ -122,6 +122,7 @@ export default function Hero({
 
           {/* Brilho superior */}
           <svg
+            data-hero-accent="spark"
             className="absolute left-[45%] top-[12%] h-9 w-9 text-secondary opacity-60 sm:h-12 sm:w-12"
             viewBox="0 0 40 40"
             fill="currentColor"
@@ -140,6 +141,7 @@ export default function Hero({
 
           {/* Pequenos círculos */}
           <svg
+            data-hero-accent="ring"
             className="absolute bottom-[18%] right-[38%] h-20 w-20 opacity-40"
             viewBox="0 0 100 100"
             fill="none"

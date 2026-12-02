@@ -17,7 +17,7 @@ export const values: AboutValue[] = [
     title: "Inclusão",
     description:
       "Acreditamos que todas as crianças merecem oportunidades de aprendizagem, respeitando suas particularidades.",
-    color: "bg-primary-light text-primary",
+    color: "bg-primary-light text-on-primary-light",
   },
   {
     icon: IconBrain,
@@ -31,7 +31,7 @@ export const values: AboutValue[] = [
     title: "Inovação",
     description:
       "Utilizamos a tecnologia como ferramenta para criar novas possibilidades dentro da educação.",
-    color: "bg-primary-light text-primary",
+    color: "bg-primary-light text-on-primary-light",
   },
   {
     icon: IconHeartHandshake,

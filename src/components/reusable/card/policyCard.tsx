@@ -35,7 +35,7 @@ export default function PolicyCard({
       `}
     >
       {icon && (
-        <div className="mb-8 flex size-12 items-center justify-center rounded-xl bg-primary-light text-primary">
+        <div className="mb-8 flex size-12 items-center justify-center rounded-xl bg-primary-light text-on-primary-light">
           {icon}
         </div>
       )}

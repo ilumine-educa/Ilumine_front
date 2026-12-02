@@ -19,6 +19,7 @@
   --secondary-ink: #984800;
   --primary-hover: #065da9;
   --primary-light: #bbd9f5;
+  --on-primary-light: var(--primary-hover);
 
   --secondary: #ff8702;
   --secondary-hover: #e87500;
@@ -41,7 +42,7 @@
   /* Estados */
   --success: #279b68;
   --warning: #e5a52e;
-  --error: #df5258;
+  --error: #b93e46;
   --info: #0872ce;
 
   /* Elementos decorativos */
@@ -69,6 +70,7 @@
   --secondary-ink: #79542b;
   --primary-hover: #895638;
   --primary-light: #ecd5c1;
+  --on-primary-light: var(--secondary-ink);
 
   --secondary: #c99a60;
   --secondary-hover: #ad7e48;
@@ -91,7 +93,7 @@
   /* Estados */
   --success: #568568;
   --warning: #d99b36;
-  --error: #cf5750;
+  --error: #a53c38;
   --info: #8c806d;
 
   /* Elementos decorativos */
@@ -120,6 +122,7 @@
   --secondary-ink: var(--secondary);
   --primary-hover: #69b0f0;
   --primary-light: #294b6c;
+  --on-primary-light: var(--text-primary);
 
   --secondary: #ff8702;
   --secondary-hover: #e87500;
@@ -147,7 +150,7 @@
 
   /* Elementos decorativos */
   --decoration-blue: #294b6c;
-  --decoration-orange: #ff8702;
+  --decoration-orange: var(--secondary-light);
 
   /* Sombras */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
@@ -182,6 +185,7 @@
 
   --color-panel: var(--panel);
   --color-on-secondary: var(--on-secondary);
+  --color-on-primary-light: var(--on-primary-light);
   --color-secondary-ink: var(--secondary-ink);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);

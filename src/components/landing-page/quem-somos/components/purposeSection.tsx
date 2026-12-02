@@ -39,7 +39,7 @@ export default function PurposeSection() {
                     className={
                       purpose.variant === "primary"
                         ? "text-primary"
-                        : "text-secondary"
+                        : "text-secondary-ink"
                     }
                   />
 

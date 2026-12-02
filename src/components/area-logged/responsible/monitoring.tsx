@@ -62,51 +62,55 @@ export default function Monitoring({ profiles: children, responsibleId, childId,
     startTransition(() => router.replace(`/dashboard/${responsibleId}?${filters}`, { scroll: false }));
   }
   return (
-    <div className="space-y-5 sm:space-y-6">
+    <div className="@container space-y-5 sm:space-y-6 lg:[@media(height<48rem)]:space-y-4">
       <PageHeading
         title="Monitoramento"
         description="Um olhar atento para as descobertas, sem pressa para aprender. Acompanhe cada criança no seu próprio ritmo."
       />
 
       <section className={panelClass} aria-labelledby="monitor-filters-title">
-        <h2 id="monitor-filters-title" className="font-heading text-xl sm:text-2xl">
-          Filtros de monitoramento
-        </h2>
-        <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-          {children.length
-            ? "Escolha uma criança para acompanhar seu espaço."
-            : "Comece criando o primeiro perfil da sua família. Você pode personalizar os interesses e apoios de cada criança."}
-        </p>
+        <div className="grid items-start gap-4 @min-[56rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] @min-[56rem]:items-center">
+          <div>
+            <h2 id="monitor-filters-title" className="font-heading text-xl sm:text-2xl">
+              Filtros de monitoramento
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-text-secondary">
+              {children.length
+                ? "Escolha uma criança para acompanhar seu espaço."
+                : "Comece criando o primeiro perfil da sua família. Você pode personalizar os interesses e apoios de cada criança."}
+            </p>
+          </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] sm:gap-4">
-          <label className="min-w-0 text-sm font-semibold" htmlFor="monitor-child">
-            Criança
-            <select
-              id="monitor-child"
-              value={childId}
-              disabled={pending || !children.length}
-              onChange={(event) => changeFilters(event.target.value, period)}
-              className={`${inputClass} min-h-11`}
-            >
-              {!children.length && <option value="">Nenhuma criança cadastrada</option>}
-              {children.map((item) => (
-                <option key={item.id} value={item.id}>{item.name} · {item.age} anos</option>
-              ))}
-            </select>
-          </label>
-          <label className="min-w-0 text-sm font-semibold" htmlFor="monitor-period">
-            Período
-            <select
-              id="monitor-period"
-              value={period}
-              disabled={pending || !children.length}
-              onChange={(event) => changeFilters(childId, event.target.value === "30" ? "30" : "7")}
-              className={`${inputClass} min-h-11`}
-            >
-              <option value="7">Últimos 7 dias</option>
-              <option value="30">Últimos 30 dias</option>
-            </select>
-          </label>
+          <div className="grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] sm:gap-4">
+            <label className="min-w-0 text-sm font-semibold" htmlFor="monitor-child">
+              Criança
+              <select
+                id="monitor-child"
+                value={childId}
+                disabled={pending || !children.length}
+                onChange={(event) => changeFilters(event.target.value, period)}
+                className={`${inputClass} min-h-11`}
+              >
+                {!children.length && <option value="">Nenhuma criança cadastrada</option>}
+                {children.map((item) => (
+                  <option key={item.id} value={item.id}>{item.name} · {item.age} anos</option>
+                ))}
+              </select>
+            </label>
+            <label className="min-w-0 text-sm font-semibold" htmlFor="monitor-period">
+              Período
+              <select
+                id="monitor-period"
+                value={period}
+                disabled={pending || !children.length}
+                onChange={(event) => changeFilters(childId, event.target.value === "30" ? "30" : "7")}
+                className={`${inputClass} min-h-11`}
+              >
+                <option value="7">Últimos 7 dias</option>
+                <option value="30">Últimos 30 dias</option>
+              </select>
+            </label>
+          </div>
         </div>
 
         <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-primary-light/20 px-3 py-2.5 text-text-secondary">
@@ -138,7 +142,7 @@ export default function Monitoring({ profiles: children, responsibleId, childId,
         </div>
       </section>
 
-      <div className="grid gap-5 2xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <div className="grid gap-5 @min-[56rem]:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <section className={panelClass} aria-labelledby="week-title" aria-busy={pending}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="week-title" className="font-heading text-xl sm:text-2xl">Rotina da semana</h2>

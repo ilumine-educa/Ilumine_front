@@ -20,7 +20,7 @@ export default function FloatingInfoCard({
 }: FloatingInfoCardProps) {
   const styles = {
     primary: {
-      icon: "bg-primary-light text-primary",
+      icon: "bg-primary-light text-on-primary-light",
     },
     secondary: {
       icon: "bg-secondary-light text-secondary-ink",

@@ -106,7 +106,7 @@ export default function LessonGame({ map, subject, phase, quiet, sound, largeTex
 
   return <div className={pageWidth + (largeText ? " text-xl" : "")}>
     <Back href={map}>Sair para o mapa</Back>
-    <section className={panel + " mx-auto max-w-3xl text-center"}>
+    <section className={panel + " mx-auto max-w-3xl text-center lg:[@media(height<48rem)]:py-5"}>
       <p className="font-semibold text-text-secondary">{course.name} · Fase {phase + 1}</p>
       <h1 className="mt-2 text-3xl sm:text-5xl">{course.game}</h1>
       {finished ? <div role="status" className="mt-8 space-y-5">

@@ -38,8 +38,13 @@ export default function ChooseProfile({
         decorations
         wave
         align="center"
+        className="
+          lg:[@media(height<48rem)]:py-12!
+          lg:[@media(height<48rem)]:[&_[data-hero-accent=spark]]:left-[22%]
+          lg:[@media(height<48rem)]:[&_[data-hero-accent=ring]]:right-[18%]
+        "
       />
-      <section className="shadow-black/50 shadow-md py-12">
+      <section className="shadow-black/50 shadow-md py-12 lg:[@media(height<48rem)]:pt-8">
         <div className={profileContainer}>
           {/* Escolha de perfil */}
           <div className="flex flex-col gap-5">

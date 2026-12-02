@@ -8,7 +8,7 @@ const drawings = {
 };
 
 export default function WordPicture({ picture }: { picture: Picture }) {
-  return <svg role="img" aria-label={`Figura: ${picture}`} viewBox="0 0 170 150" className="mx-auto h-32 sm:h-40">
+  return <svg role="img" aria-label={`Figura: ${picture}`} viewBox="0 0 170 150" className="mx-auto h-32 sm:h-40 lg:[@media(height<48rem)]:h-28">
     <g stroke="#344759" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">{drawings[picture]}</g>
   </svg>;
 }

@@ -13,7 +13,7 @@ export default function CadastroPage() {
   const [state, action, pending] = useActionState(registerAccount, { success: false, message: "" });
   return (
     <>
-      <div className="mb-4 text-center md:mb-8">
+      <div className={`${styles.intro} mb-4 text-center md:mb-8`}>
         <h2 className="font-heading text-3xl font-bold text-text-primary sm:text-4xl">
           Vamos começar?
         </h2>
@@ -96,7 +96,7 @@ export default function CadastroPage() {
         </button>
       </form>
 
-      <div className="mt-4 border-t border-border pt-3 text-center md:mt-8 md:pt-6">
+      <div className={`${styles.signin} mt-4 border-t border-border pt-3 text-center md:mt-8 md:pt-6`}>
         <p className="text-sm text-text-secondary">
           Já possui uma conta?{" "}
           <Link
@@ -110,7 +110,7 @@ export default function CadastroPage() {
 
       <Link
         href="/"
-        className="mt-3 text-center text-sm font-medium text-text-secondary hover:text-primary md:mt-8"
+        className={`${styles.homeLink} mt-3 text-center text-sm font-medium text-text-secondary hover:text-primary md:mt-8`}
       >
         Voltar para a página inicial
       </Link>

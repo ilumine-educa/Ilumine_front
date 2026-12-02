@@ -54,7 +54,7 @@ export default function AuthField({
             border border-border bg-surface
             px-4 py-3 pr-12 text-sm text-text-primary
             outline-none transition-all
-            placeholder:text-text-secondary/60
+            placeholder:text-text-muted
             focus:border-primary focus:ring-2
             focus:ring-primary/10
           "

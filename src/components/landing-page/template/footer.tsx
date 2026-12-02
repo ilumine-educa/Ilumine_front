@@ -99,7 +99,7 @@ export default function HomeFooter() {
 
           {/* Projeto */}
           <div>
-            <h2 className="font-heading text-xl font-semibold text-secondary">
+            <h2 className="font-heading text-xl font-semibold text-secondary-ink">
               O projeto
             </h2>
 
@@ -112,8 +112,8 @@ export default function HomeFooter() {
               href="/sobre"
               className="
                 mt-3 inline-flex min-h-9 items-center gap-1
-                text-sm font-semibold text-secondary
-                transition-colors hover:text-secondary-hover
+                text-sm font-semibold text-secondary-ink
+                transition-colors hover:text-text-primary
               "
             >
               Conheça o Ilumine
