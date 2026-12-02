@@ -85,7 +85,7 @@ docs/                    Documentação técnica e capturas do README
 ```
 
 - **API e sessão** — o servidor Next.js encaminha as chamadas autenticadas à API com JWT. A sessão usa cookie `HttpOnly`, com `Secure` em produção. As consultas privadas usam `no-store`. Veja os controles e as opções de ambiente na [documentação de segurança](docs/seguranca.md).
-- **Lume** — o chat público oferece boas-vindas e sugestões de perguntas. Na área do responsável, o envio passa pelo servidor e depende da disponibilidade da rota autenticada na API. Pelo contrato documentado, o processamento está restrito ao ambiente de desenvolvimento da API.
+- **Lume** — o chat público oferece boas-vindas e sugestões, com envio desabilitado. Na área do responsável, o envio passa pelo servidor e depende da habilitação da IA e da autorização da conta na API. A cota é compartilhada com os demais recursos de IA.
 - **Recursos em preparação** — a recuperação de senha tem interface, mas ainda depende de um serviço de e-mail e redefinição. A contratação dos planos ainda está indisponível.
 
 ## Créditos
