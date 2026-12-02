@@ -12,7 +12,7 @@ export default function ForgotPassword() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   return <>
-    <Heading title="Esqueci minha senha">Informe o e-mail que você usa para entrar na Ilumine.Educa.</Heading>
+    <Heading title="Esqueci minha senha">Informe o e-mail que você usa para entrar na Ilumine.</Heading>
     <form method="post" className="space-y-5" onSubmit={async event => {
       event.preventDefault();
       const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();

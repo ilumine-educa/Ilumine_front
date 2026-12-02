@@ -52,7 +52,7 @@ export default function HomeFooter() {
           <div className="max-w-sm">
             <Link
               href="/"
-              aria-label="Ilumine Educa - início"
+              aria-label="Ilumine - início"
               className="inline-block"
             >
               <Image
@@ -116,7 +116,7 @@ export default function HomeFooter() {
                 transition-colors hover:text-text-primary
               "
             >
-              Conheça o Ilumine
+              Conheça a Ilumine
               <IconArrowUpRight size={16} />
             </Link>
 
@@ -187,7 +187,7 @@ export default function HomeFooter() {
           "
         >
           <p>
-            © <CurrentYear/> Ilumine Educa. Todos os direitos
+            © <CurrentYear/> Ilumine. Todos os direitos
             reservados.
           </p>
           <div className="flex gap-5 items-center">

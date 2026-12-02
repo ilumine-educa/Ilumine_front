@@ -32,16 +32,16 @@ const announcements = [
   {
     title: "Fique por dentro!",
     description:
-      "Estamos sempre trabalhando para trazer novas experiências e ferramentas para o Ilumine.",
+      "Estamos sempre trabalhando para trazer novas experiências e ferramentas para a Ilumine.",
     link: "/sobre",
-    linkLabel: "Conhecer o Ilumine",
+    linkLabel: "Conhecer a Ilumine",
     icon: IconPhone,
     color: "bg-secondary/10 text-secondary",
   },
   {
     title: "Sua privacidade importa!",
     description:
-      "Saiba como cuidamos dos seus dados e protegemos as informações da sua família durante o uso do Ilumine Educa.",
+      "Saiba como cuidamos dos seus dados e protegemos as informações da sua família durante o uso da Ilumine.",
     link: "/termos-e-privacidade",
     linkLabel: "Saiba mais sobre os termos",
     icon: IconShieldCheck,

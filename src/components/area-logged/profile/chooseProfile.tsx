@@ -33,7 +33,7 @@ export default function ChooseProfile({
       <Hero
         title={<>Como deseja continuar?</>}
         description={
-          <>Escolha um perfil para acessar o ambiente do Ilumine Educa.</>
+          <>Escolha um perfil para acessar o ambiente da Ilumine.</>
         }
         decorations
         wave
@@ -54,7 +54,7 @@ export default function ChooseProfile({
               description={
                 hasChildren
                   ? "Escolha um perfil infantil para acessar jogos e atividades personalizadas de aprendizagem."
-                  : "Cadastre uma criança para começar a explorar os jogos e atividades do Ilumine."
+                  : "Cadastre uma criança para começar a explorar os jogos e atividades da Ilumine."
               }
               href={
                 hasChildren ? undefined : `/dashboard/${responsibleId}/filhos?novo=1`

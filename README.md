@@ -13,7 +13,7 @@
 
 ## Sobre o produto
 
-O **Ilumine** é a plataforma educacional da **Ilumine.Educa**, voltada à aprendizagem inclusiva, com foco em crianças neurodivergentes. A experiência reúne atividades interativas de formação de palavras, contagem, associação de formas e comunicação com figuras, além de uma área para pais e responsáveis.
+A **Ilumine** é uma plataforma educacional voltada à aprendizagem inclusiva, com foco em crianças neurodivergentes. A experiência reúne atividades interativas de formação de palavras, contagem, associação de formas e comunicação com figuras, além de uma área para pais e responsáveis.
 
 ## Principais funcionalidades
 
@@ -31,7 +31,7 @@ O **Ilumine** é a plataforma educacional da **Ilumine.Educa**, voltada à apren
 
 | Homepage no celular | Login em Modo escuro | Lume em Tons Quentes |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/home-mobile.webp" alt="Homepage do Ilumine em tela de celular" width="170" /> | <img src="docs/screenshots/login-escuro.webp" alt="Tela de login vazia em Modo escuro" width="390" /> | <img src="docs/screenshots/lume-tema-quente.webp" alt="Painel público do Lume com sugestões de perguntas em Tons Quentes" width="390" /> |
+| <img src="docs/screenshots/home-mobile.webp" alt="Homepage da Ilumine em tela de celular" width="170" /> | <img src="docs/screenshots/login-escuro.webp" alt="Tela de login vazia em Modo escuro" width="390" /> | <img src="docs/screenshots/lume-tema-quente.webp" alt="Painel público da Lume com sugestões de perguntas em Tons Quentes" width="390" /> |
 
 ## Execução local
 
@@ -51,7 +51,7 @@ Crie um arquivo `.env.local` a partir de [`.env.example`](.env.example). Ajuste 
 npm run dev
 ```
 
-Abra o [Ilumine em localhost](http://127.0.0.1:3000). As gravações desse modo usam a API configurada. Mantenha credenciais e arquivos de ambiente reais fora do Git.
+Abra a [Ilumine em localhost](http://127.0.0.1:3000). As gravações desse modo usam a API configurada. Mantenha credenciais e arquivos de ambiente reais fora do Git.
 
 ### Demonstração sem API
 
@@ -90,4 +90,4 @@ docs/                    Documentação técnica e capturas do README
 
 ## Créditos
 
-Projeto da **Ilumine.Educa**, desenvolvido pela equipe de front-end, back-end, produto, documentação e comunicação. [Conheça a equipe do projeto](https://www.ilumine-edu.com.br/sobre#equipe).
+Projeto da **Ilumine**, desenvolvido pela equipe de front-end, back-end, produto, documentação e comunicação. [Conheça a equipe do projeto](https://www.ilumine-edu.com.br/sobre#equipe).

@@ -26,7 +26,7 @@ export default function homePage() {
           <span className="text-text-primary">
             Com a{" "}
             <strong className="font-semibold text-text-primary">
-              Ilumine.Educa
+              Ilumine
             </strong>
             , o aprendizado se torna mais acessível, divertido e personalizado.
           </span>

@@ -11,7 +11,7 @@ export default function Hero() {
             <span className={`${styles.highlight} relative isolate inline-block`}>aprende de um jeito.</span>
           </h1>
           <p className="mt-[clamp(1rem,1.5vw,2rem)] max-w-[32em] text-[clamp(1rem,1.25vw,1.75rem)] leading-relaxed">
-            Com a <strong className="font-semibold">Ilumine.Educa</strong>, o aprendizado se torna mais
+            Com a <strong className="font-semibold">Ilumine</strong>, o aprendizado se torna mais
             acessível, divertido e personalizado.
           </p>
 

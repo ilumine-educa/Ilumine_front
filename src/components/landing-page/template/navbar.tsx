@@ -96,7 +96,7 @@ export default function HomeNavbar({
         {/* Logo */}
         <Link
           href="/"
-          aria-label="Ilumine Educa - início"
+          aria-label="Ilumine - início"
           className="shrink-0"
           onClick={closeMenu}
         >

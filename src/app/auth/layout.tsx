@@ -28,7 +28,7 @@ export default function AuthLayout({
           <Link href="/" className="relative z-10 w-fit">
             <Image
               src="/logo.png"
-              alt="Ilumine Educa"
+              alt="Ilumine"
               width={160}
               height={55}
               className="h-12 w-auto object-contain brightness-0 invert"
@@ -49,7 +49,7 @@ export default function AuthLayout({
           </div>
 
           <p className="relative z-10 text-sm text-white">
-            Ilumine Educa © <CurrentYear/>
+            Ilumine © <CurrentYear/>
           </p>
         </section>
 
@@ -60,7 +60,7 @@ export default function AuthLayout({
           <Link href="/" className="mb-10 flex justify-center lg:hidden">
             <Image
               src="/logo.png"
-              alt="Ilumine Educa"
+              alt="Ilumine"
               width={150}
               height={55}
               className="brand-logo h-12 w-auto object-contain"

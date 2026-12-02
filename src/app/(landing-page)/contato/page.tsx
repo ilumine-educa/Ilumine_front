@@ -8,7 +8,7 @@ export default function contatoPage() {
     <>
       <Hero
         title="Vamos conversar?"
-        description="Tem alguma dúvida, sugestão ou quer conhecer melhor o Ilumine? Será um prazer conversar com você."
+        description="Tem alguma dúvida, sugestão ou quer conhecer melhor a Ilumine? Será um prazer conversar com você."
         align="center"
         decorations={false}
         className="pt-24! pb-6! sm:pt-30! sm:pb-8! lg:pt-36!"
@@ -31,7 +31,7 @@ export default function contatoPage() {
           <CallToAction
             size="compact"
             layout="horizontal"
-            title="Acompanhe o Ilumine"
+            title="Acompanhe a Ilumine"
             highlight="nas redes sociais!"
             description="Fique por dentro das novidades, dos projetos e de tudo que estamos construindo para transformar a aprendizagem."
             primaryAction={{

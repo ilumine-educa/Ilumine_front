@@ -9,7 +9,7 @@
   z-index: 9999;
 }
 
-/* Oculta o Lume enquanto o VLibras estiver aberto */
+/* Oculta a Lume enquanto o VLibras estiver aberto */
 :global(body:has([vw-plugin-wrapper].active)) .widget {
   display: none;
 }

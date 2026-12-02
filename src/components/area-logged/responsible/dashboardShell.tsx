@@ -34,7 +34,7 @@ export default function DashboardShell({ account, accessibility, children }: { a
       </aside>
       <div id="painel-responsavel" tabIndex={-1} className="min-w-0 space-y-4 outline-none">
         {children}
-        <footer className="pb-2 pt-3 text-xs text-text-secondary">Ilumine.Educa · Aprender, acolher e acompanhar.</footer>
+        <footer className="pb-2 pt-3 text-xs text-text-secondary">Ilumine · Aprender, acolher e acompanhar.</footer>
       </div>
     </div>
   </div>;

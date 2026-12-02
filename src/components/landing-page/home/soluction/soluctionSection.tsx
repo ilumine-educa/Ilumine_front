@@ -50,7 +50,7 @@ export default function SolutionSection() {
             title="Cada criança aprende de um jeito."
             highlight="Nossa tecnologia acompanha essa diferença."
             description="
-              O Ilumine transforma a experiência de aprendizagem
+              A Ilumine transforma a experiência de aprendizagem
               com atividades interativas, personalizadas e
               acompanhamento do desenvolvimento de cada criança.
             "

@@ -42,7 +42,7 @@ export async function askLume(question: string): Promise<LumeResult> {
     );
     const answer = typeof result === "object" && result !== null ? result.resposta : undefined;
     if (typeof answer !== "string" || !answer.trim()) {
-      return { ok: false, error: "O Lume não retornou uma resposta válida. Tente novamente mais tarde." };
+      return { ok: false, error: "A Lume não retornou uma resposta válida. Tente novamente mais tarde." };
     }
     return { ok: true, answer: answer.trim() };
   } catch (error) {
@@ -53,21 +53,21 @@ export async function askLume(question: string): Promise<LumeResult> {
         return { ok: false, error: "Não foi possível aceitar a pergunta. Revise o texto e tente novamente." };
       }
       if (error.status === 404) {
-        return { ok: false, error: "O Lume está indisponível para esta conta ou neste ambiente." };
+        return { ok: false, error: "A Lume está indisponível para esta conta ou neste ambiente." };
       }
       if (error.status === 429) {
         const retryAfterMs = readRetryAfter(error.retryAfter);
         return {
           ok: false,
-          error: "O limite de uso do Lume foi atingido.",
+          error: "O limite de uso da Lume foi atingido.",
           retryAfterMs,
         };
       }
       if (error.status === 504) {
-        return { ok: false, error: "O Lume demorou para responder. Tente novamente mais tarde." };
+        return { ok: false, error: "A Lume demorou para responder. Tente novamente mais tarde." };
       }
       if (error.status === 502 || error.status === 503) {
-        return { ok: false, error: "O Lume está temporariamente indisponível. Tente novamente mais tarde." };
+        return { ok: false, error: "A Lume está temporariamente indisponível. Tente novamente mais tarde." };
       }
     }
     return { ok: false, error: "Não foi possível obter uma resposta agora. Tente novamente mais tarde." };

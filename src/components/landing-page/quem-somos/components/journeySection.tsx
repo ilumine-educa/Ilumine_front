@@ -10,14 +10,14 @@ export default function JourneySection() {
           <SectionHeader
             id="historia"
             title="Nossa história"
-            description="O Ilumine nasceu com um propósito: tornar a aprendizagem mais inclusiva, acessível e personalizada, reconhecendo o potencial de cada criança."
+            description="A Ilumine nasceu com um propósito: tornar a aprendizagem mais inclusiva, acessível e personalizada, reconhecendo o potencial de cada criança."
             spacing={false}
             className="[&_h2]:mt-0"
           />
         </div>
 
         <p className="mb-5 text-center text-sm leading-relaxed text-text-secondary sm:text-base">
-          Nosso propósito se traduz em três princípios que orientam a experiência do Ilumine.
+          Nosso propósito se traduz em três princípios que orientam a experiência da Ilumine.
         </p>
         <div className="grid gap-4 md:grid-cols-3 md:gap-5">
           {pillars.map((pillar) => {

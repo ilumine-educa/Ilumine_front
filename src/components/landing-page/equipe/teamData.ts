@@ -27,7 +27,7 @@ export type TeamMember = {
 
 export const teamPhoto = {
   src: equipeProa,
-  alt: "Integrantes da Ilumine.Educa reunidos no PROA",
+  alt: "Integrantes da Ilumine reunidos no PROA",
 };
 
 export const teamMembers: TeamMember[] = [

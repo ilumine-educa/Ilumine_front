@@ -11,7 +11,7 @@ type LumeContext = "visitor" | "responsible";
 
 const questions = {
   visitor: [
-    "O que é o Ilumine.Educa?",
+    "O que é a Ilumine?",
     "Como funcionam as trilhas de aprendizagem?",
     "Quais recursos de acessibilidade estão disponíveis?",
   ],
@@ -120,7 +120,7 @@ export default function LumeChat({
       <button
         ref={launcher}
         type="button"
-        aria-label={open ? "Minimizar chat do Lume" : "Abrir chat do Lume"}
+        aria-label={open ? "Minimizar chat da Lume" : "Abrir chat da Lume"}
         aria-expanded={open}
         aria-controls={open ? dialogId : undefined}
         className={`inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-text-inverse shadow-lg hover:bg-primary-hover ${focusRing}`}
@@ -157,12 +157,12 @@ export default function LumeChat({
           </header>
 
           <div ref={conversation} className={`${styles.conversation} min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4`}>
-            <div role="log" aria-label="Conversa com o Lume" className="space-y-3">
+            <div role="log" aria-label="Conversa com a Lume" className="space-y-3">
               <p className="rounded-2xl bg-surface-secondary px-3.5 py-3 text-sm leading-relaxed">
-                <strong className="block font-semibold">Olá, eu sou o Lume!</strong>
+                <strong className="block font-semibold">Olá, eu sou a Lume!</strong>
                 {context === "responsible"
                   ? "Este espaço é para suas dúvidas sobre atividades, acompanhamento e acessibilidade."
-                  : "Este espaço é para conhecer o Ilumine.Educa e tirar dúvidas sobre a plataforma."}
+                  : "Este espaço é para conhecer a Ilumine e tirar dúvidas sobre a plataforma."}
               </p>
               {turns.map((turn, index) => (
                 <div key={index} className="space-y-3">
@@ -208,7 +208,7 @@ export default function LumeChat({
           </div>
 
           <form onSubmit={sendQuestion} className="shrink-0 rounded-b-3xl border-t border-border bg-surface px-3 py-3">
-            <label htmlFor={`${dialogId}-draft`} className="sr-only">{canSend ? "Pergunta para o Lume" : "Rascunho da pergunta"}</label>
+            <label htmlFor={`${dialogId}-draft`} className="sr-only">{canSend ? "Pergunta para a Lume" : "Rascunho da pergunta"}</label>
             <div className="flex items-end gap-2">
               <textarea
                 ref={composer}
@@ -243,11 +243,11 @@ export default function LumeChat({
                   ? "O envio está indisponível na demonstração."
                   : "O envio de perguntas será disponibilizado em breve."}
             </p>
-            {pending && <p role="status" className="mt-2 text-xs text-text-secondary">Aguardando resposta do Lume…</p>}
+            {pending && <p role="status" className="mt-2 text-xs text-text-secondary">Aguardando resposta da Lume…</p>}
             {(retryAfterMs !== undefined || error) && (
               <p role="alert" className="mt-2 text-xs leading-relaxed text-text-primary">
                 {retryAfterMs !== undefined
-                  ? "O limite de uso do Lume foi atingido. O envio será liberado após o tempo de espera."
+                  ? "O limite de uso da Lume foi atingido. O envio será liberado após o tempo de espera."
                   : error}
               </p>
             )}

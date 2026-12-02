@@ -23,7 +23,7 @@ export default function LoginPage({ searchParams }: { searchParams: Params }) {
         </h2>
 
         <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-base">
-          Entre na sua conta para continuar sua jornada com o Ilumine.
+          Entre na sua conta para continuar sua jornada com a Ilumine.
         </p>
       </div>
 

@@ -36,7 +36,7 @@ export default function AboutUsPage() {
         <CallToAction
           title="Cada criança tem seu jeito."
           highlight="E todo jeito merece espaço para evoluir."
-          description="Conheça o Ilumine e descubra como
+          description="Conheça a Ilumine e descubra como
             podemos construir uma experiência
             de aprendizagem mais inclusiva."
           primaryAction={{

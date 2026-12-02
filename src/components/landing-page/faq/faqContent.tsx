@@ -3,9 +3,9 @@ import type { FaqItem } from "./faqSection";
 
 export const homeFaq = [
   {
-    question: "O que é o Ilumine?",
+    question: "O que é a Ilumine?",
     answer:
-      "O Ilumine é a plataforma educacional da Ilumine.Educa. Com jogos e trilhas de aprendizagem, a criança pode praticar a formação de palavras e a contagem no seu próprio ritmo.",
+      "A Ilumine é uma plataforma educacional. Com jogos e trilhas de aprendizagem, a criança pode praticar a formação de palavras e a contagem no seu próprio ritmo.",
   },
   {
     question: "Para quem a plataforma é indicada?",
@@ -25,7 +25,7 @@ export const homeFaq = [
   {
     question: "Como a inteligência artificial auxilia no aprendizado?",
     answer:
-      "O Lume está em desenvolvimento para esclarecer dúvidas sobre a plataforma e orientar responsáveis. Atualmente, a IA ainda não está disponível ao público e não adapta as atividades que a criança recebe.",
+      "A Lume está em desenvolvimento para esclarecer dúvidas sobre a plataforma e orientar responsáveis. Atualmente, a IA ainda não está disponível ao público e não adapta as atividades que a criança recebe.",
   },
   {
     question: "Como posso acompanhar a evolução da minha criança?",
@@ -35,7 +35,7 @@ export const homeFaq = [
   {
     question: "A plataforma substitui o acompanhamento de profissionais especializados?",
     answer:
-      "Não. O Ilumine oferece atividades educacionais que podem complementar a rotina de aprendizagem. Avaliação, diagnóstico e acompanhamento individual continuam sendo atribuições dos profissionais especializados.",
+      "Não. A Ilumine oferece atividades educacionais que podem complementar a rotina de aprendizagem. Avaliação, diagnóstico e acompanhamento individual continuam sendo atribuições dos profissionais especializados.",
   },
   {
     question: "Os dados da minha criança estão seguros?",

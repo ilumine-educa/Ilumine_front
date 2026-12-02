@@ -31,7 +31,7 @@ export default function termosUsoPrivacidadePage() {
           <SectionHeader
             title="Termos de Uso e"
             highlight="Política de Privacidade"
-            description="Queremos que você saiba como o Ilumine funciona, quais são nossas responsabilidades e como tratamos as informações utilizadas em nossa plataforma."
+            description="Queremos que você saiba como a Ilumine funciona, quais são nossas responsabilidades e como tratamos as informações utilizadas em nossa plataforma."
             spacing={false}
           />
 
@@ -62,7 +62,7 @@ export default function termosUsoPrivacidadePage() {
               </h2>
 
               <p className="mt-2 text-sm leading-relaxed text-text-secondary sm:text-base">
-                O Ilumine Educa nasceu com o propósito de tornar a aprendizagem
+                A Ilumine nasceu com o propósito de tornar a aprendizagem
                 mais inclusiva e acessível. Por isso, acreditamos que a
                 transparência, o respeito e a proteção das informações fazem
                 parte de uma educação responsável.
@@ -78,15 +78,15 @@ export default function termosUsoPrivacidadePage() {
             id="termos"
             number="01 — CONDIÇÕES DE UTILIZAÇÃO"
             title="Termos de Uso"
-            description="Conheça as condições para utilizar os serviços e recursos disponibilizados pelo Ilumine Educa."
+            description="Conheça as condições para utilizar os serviços e recursos disponibilizados pela Ilumine."
             icon={<IconFileDescription size={26} />}
             items={[
               {
-                title: "1.1. Sobre o Ilumine Educa",
+                title: "1.1. Sobre a Ilumine",
                 content: (
                   <>
                     <p>
-                      O Ilumine Educa é um projeto em desenvolvimento voltado à
+                      A Ilumine é um projeto em desenvolvimento voltado à
                       alfabetização inclusiva, com foco em diferentes formas e
                       ritmos de aprendizagem.
                     </p>
@@ -135,7 +135,7 @@ export default function termosUsoPrivacidadePage() {
                 content: (
                   <>
                     <p>
-                      O Ilumine busca disponibilizar conteúdos e ferramentas
+                      A Ilumine busca disponibilizar conteúdos e ferramentas
                       educacionais de forma responsável. Entretanto, os recursos
                       da plataforma não substituem o acompanhamento pedagógico,
                       profissional ou especializado.
@@ -190,7 +190,7 @@ export default function termosUsoPrivacidadePage() {
                 content: (
                   <>
                     <p>
-                      O Ilumine Educa valoriza a privacidade dos usuários e
+                      A Ilumine valoriza a privacidade dos usuários e
                       busca tratar informações pessoais de maneira transparente,
                       responsável e segura.
                     </p>
@@ -303,7 +303,7 @@ export default function termosUsoPrivacidadePage() {
             id="dados"
             number="03 — ATENÇÃO ESPECIAL"
             title="Proteção de dados de crianças"
-            description="A proteção dos pequenos é uma prioridade no desenvolvimento do Ilumine Educa."
+            description="A proteção dos pequenos é uma prioridade no desenvolvimento da Ilumine."
             icon={<IconUsers size={26} />}
             className="border-primary/20 bg-primary-light/40"
             items={[
@@ -362,7 +362,7 @@ export default function termosUsoPrivacidadePage() {
                 title: "4.1. Medidas de segurança",
                 content: (
                   <p>
-                    O Ilumine deverá adotar medidas técnicas e organizacionais
+                    A Ilumine deverá adotar medidas técnicas e organizacionais
                     adequadas para proteger as informações contra acessos
                     indevidos, incidentes e situações acidentais ou ilícitas.
                   </p>
@@ -427,7 +427,7 @@ export default function termosUsoPrivacidadePage() {
                     <p>
                       Para solicitar informações, esclarecimentos ou exercer
                       seus direitos relacionados aos dados pessoais, entre em
-                      contato com a equipe do Ilumine.
+                      contato com a equipe da Ilumine.
                     </p>
                     <Link
                       href="/contato/"

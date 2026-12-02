@@ -20,7 +20,7 @@ export default function CallToActionSection() {
           title="Toda criança tem um potencial único."
           highlight="Vamos iluminar esse caminho?"
           description="
-            Descubra como o Ilumine pode tornar a aprendizagem
+            Descubra como a Ilumine pode tornar a aprendizagem
             mais personalizada, interativa e inclusiva.
           "
           primaryAction={{

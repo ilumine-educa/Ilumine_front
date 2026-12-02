@@ -17,10 +17,14 @@ const poppins = Poppins({
   weight: ["300", "400", "500", "600", "700"],
 });
 
+const title = "Ilumine";
+const description = "O aprendizado se torna mais acessível, divertido e personalizado.";
+
 export const metadata: Metadata = {
-  title: "Ilumine Educa",
-  description:
-    "O aprendizado se torna mais acessível, divertido e personalizado.",
+  title,
+  description,
+  openGraph: { title, description, siteName: title, locale: "pt_BR", type: "website" },
+  twitter: { title, description, card: "summary" },
 };
 
 // Conteúdo estático (sem entrada do usuário): evita o flash de tema claro antes
