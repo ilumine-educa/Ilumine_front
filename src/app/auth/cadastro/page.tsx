@@ -54,11 +54,6 @@ export default function CadastroPage() {
           maxLength={128}
         />
 
-        <p className="text-xs leading-relaxed text-text-secondary">
-          Use pelo menos 12 caracteres, combinando letras maiúsculas e minúsculas,
-          números ou símbolos.
-        </p>
-
         <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-text-secondary">
           <input
             type="checkbox"
