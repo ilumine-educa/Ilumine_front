@@ -36,7 +36,7 @@ export default function DashboardNavbar({
     <header className="sticky top-0 z-50 w-full border-b border-border bg-surface backdrop-blur-md">
       <nav
         aria-label="Navegação principal"
-        className={`flex items-center justify-between ${container} ${
+        className={`relative flex items-center justify-between ${container} ${
           isDashboard ? "h-16" : "h-20"
         }`}
       >
@@ -52,7 +52,7 @@ export default function DashboardNavbar({
         </Link>
 
         <div className="flex items-center gap-3">
-          <ThemeSelector/>
+          <ThemeSelector floating />
 
           {!isGameSelection && account && <LogoutButton />}
         </div>

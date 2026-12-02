@@ -100,7 +100,7 @@ export default function ThemeSelector({ floating = false }: { floating?: boolean
   }
 
   return (
-    <div ref={container} className={floating ? "static" : "relative"}>
+    <div ref={container} className={floating ? "sm:relative" : "relative"}>
       {/* Botão do seletor */}
       <button
         type="button"
@@ -114,7 +114,7 @@ export default function ThemeSelector({ floating = false }: { floating?: boolean
           rounded-full border border-border
           px-3 py-2.5
           text-text-primary
-          transition-all duration-200
+          duration-200
           hover:bg-surface-secondary
         "
       >
@@ -142,13 +142,15 @@ export default function ThemeSelector({ floating = false }: { floating?: boolean
           bg-surface p-2 shadow-lg
           transition-all duration-200
 
-          ${floating ? "absolute right-0 top-full w-60" : "w-full xl:absolute xl:right-0 xl:top-full"}
+          ${floating
+            ? "absolute top-full max-sm:inset-x-4 max-sm:transition-opacity sm:right-0 sm:w-64 sm:transition-all"
+            : "w-full transition-all xl:absolute xl:right-0 xl:top-full"}
           xl:mt-3 xl:w-64
 
           ${
             open
-              ? "visible mt-3 translate-y-0 opacity-100"
-              : "invisible absolute h-0 translate-y-2 overflow-hidden opacity-0 xl:h-auto"
+              ? `visible opacity-100 ${floating ? "mt-2 max-xl:max-h-[calc(100dvh-6rem)] max-xl:overflow-y-auto sm:mt-3 sm:translate-y-0" : "mt-3 translate-y-0"}`
+              : `invisible absolute overflow-hidden opacity-0 ${floating ? "sm:translate-y-2" : "h-0 translate-y-2 xl:h-auto"}`
           }
         `}
       >
