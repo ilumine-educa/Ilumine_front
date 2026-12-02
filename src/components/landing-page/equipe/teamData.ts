@@ -43,6 +43,11 @@ export const teamMembers: TeamMember[] = [
     },
     socialLinks: [
       {
+        label: "GitHub",
+        href: "https://github.com/CauaGabrielMelo",
+        icon: IconBrandGithub,
+      },
+      {
         label: "LinkedIn",
         href: "https://www.linkedin.com/in/cau%C3%A3-gabriel-782651428/",
         icon: IconBrandLinkedin,
@@ -59,6 +64,11 @@ export const teamMembers: TeamMember[] = [
       position: "center 60%",
     },
     socialLinks: [
+      {
+        label: "GitHub",
+        href: "https://github.com/KayoxDev",
+        icon: IconBrandGithub,
+      },
       {
         label: "LinkedIn",
         href: "https://www.linkedin.com/in/caio-de-lima-oliveira/",
@@ -112,6 +122,11 @@ export const teamMembers: TeamMember[] = [
     },
     socialLinks: [
       {
+        label: "GitHub",
+        href: "https://github.com/hana-9",
+        icon: IconBrandGithub,
+      },
+      {
         label: "LinkedIn",
         href: "https://www.linkedin.com/in/ana-paula-santos-da-silva-914816416/",
         icon: IconBrandLinkedin,
@@ -130,6 +145,11 @@ export const teamMembers: TeamMember[] = [
     },
     socialLinks: [
       {
+        label: "GitHub",
+        href: "https://github.com/codecampos",
+        icon: IconBrandGithub,
+      },
+      {
         label: "LinkedIn",
         href: "https://www.linkedin.com/in/miguel-santos-campos/",
         icon: IconBrandLinkedin,
@@ -146,5 +166,17 @@ export const teamMembers: TeamMember[] = [
       position: "center 80%",
       scale: 1.1,
     },
+    socialLinks: [
+      {
+        label: "GitHub",
+        href: "https://github.com/CauaVB",
+        icon: IconBrandGithub,
+      },
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/cau%C3%A3vb/",
+        icon: IconBrandLinkedin,
+      },
+    ],
   },
 ];
