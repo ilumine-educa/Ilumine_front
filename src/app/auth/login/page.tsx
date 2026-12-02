@@ -34,7 +34,7 @@ export default function LoginPage({ searchParams }: { searchParams: Params }) {
           Ainda não tem uma conta?{" "}
           <Link
             href="/auth/cadastro"
-            className="font-semibold text-primary hover:text-secondary-ink hover:underline"
+            className="font-semibold text-primary hover:text-secondary hover:underline"
           >
             Criar conta
           </Link>

@@ -12,23 +12,23 @@ type Account = {
 
 const loginClass: Record<NavbarAuthVariant, string> = {
   desktop:
-    "inline-flex items-center justify-center whitespace-nowrap rounded-full border border-secondary px-5 py-2.5 text-secondary-ink transition-all duration-200 hover:bg-secondary hover:text-on-secondary",
+    "inline-flex items-center justify-center whitespace-nowrap rounded-full border border-secondary px-5 py-2.5 text-secondary transition-all duration-200 hover:bg-secondary hover:text-white",
   mobile:
-    "flex items-center justify-center rounded-full border border-secondary px-5 py-3 font-semibold text-secondary-ink transition-colors hover:bg-secondary hover:text-on-secondary",
+    "flex items-center justify-center rounded-full border border-secondary px-5 py-3 font-semibold text-secondary transition-colors hover:bg-secondary hover:text-white",
 };
 
 const signupClass: Record<NavbarAuthVariant, string> = {
   desktop:
-    "inline-flex items-center justify-center whitespace-nowrap rounded-full bg-secondary px-5 py-2.5 text-on-secondary transition-all duration-200 hover:bg-secondary-hover hover:shadow-md",
+    "inline-flex items-center justify-center whitespace-nowrap rounded-full bg-secondary px-5 py-2.5 text-white transition-all duration-200 hover:bg-secondary-hover hover:shadow-md",
   mobile:
-    "flex items-center justify-center rounded-full bg-secondary px-5 py-3 font-semibold text-on-secondary transition-colors hover:bg-secondary-hover",
+    "flex items-center justify-center rounded-full bg-secondary px-5 py-3 font-semibold text-white transition-colors hover:bg-secondary-hover",
 };
 
 const greetingClass: Record<NavbarAuthVariant, string> = {
   desktop:
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-secondary px-5 py-2.5 text-on-secondary transition-all duration-200 hover:bg-secondary-hover hover:shadow-md",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-secondary px-5 py-2.5 text-white transition-all duration-200 hover:bg-secondary-hover hover:shadow-md",
   mobile:
-    "flex items-center justify-center gap-2 rounded-full bg-secondary px-5 py-3 font-semibold text-on-secondary transition-colors hover:bg-secondary-hover",
+    "flex items-center justify-center gap-2 rounded-full bg-secondary px-5 py-3 font-semibold text-white transition-colors hover:bg-secondary-hover",
 };
 
 export function NavbarAuthLinks({

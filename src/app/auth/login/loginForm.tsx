@@ -29,7 +29,7 @@ export default function LoginForm() {
             <div className="mt-3 flex justify-end">
               <Link
                 href="/auth/recuperar-senha"
-                className="text-xs font-semibold text-primary transition-colors hover:text-secondary-ink hover:underline"
+                className="text-xs font-semibold text-primary transition-colors hover:text-secondary hover:underline"
               >
                 Esqueceu sua senha?
               </Link>

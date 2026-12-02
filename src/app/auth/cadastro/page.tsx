@@ -68,7 +68,7 @@ export default function CadastroPage() {
               href="/termos-e-privacidade"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-primary hover:text-secondary-ink hover:underline"
+              className="font-semibold text-primary hover:text-secondary hover:underline"
             >
               Termos de Uso e Política de Privacidade
             </Link>
@@ -101,7 +101,7 @@ export default function CadastroPage() {
           Já possui uma conta?{" "}
           <Link
             href="/auth/login"
-            className="font-semibold text-primary hover:text-secondary-ink hover:underline"
+            className="font-semibold text-primary hover:text-secondary hover:underline"
           >
             Fazer login
           </Link>
