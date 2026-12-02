@@ -2,7 +2,7 @@ export {};
 
 declare global {
   interface Window {
-    VLibras: {
+    VLibras?: {
       Widget: new (url: string) => unknown;
     };
   }

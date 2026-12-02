@@ -52,7 +52,7 @@ export default function DashboardNavbar({
         </Link>
 
         <div className="flex items-center gap-3">
-          <ThemeSelector />
+          <ThemeSelector/>
 
           {!isGameSelection && account && <LogoutButton />}
         </div>

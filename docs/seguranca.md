@@ -41,6 +41,11 @@ A CSP mantém `'unsafe-inline'` para scripts porque a aplicação usa páginas
 estáticas/prerenderizadas e o widget VLibras. Uma CSP com nonce exigiria tornar
 essas rotas dinâmicas; avalie esse trade-off antes de remover o `'unsafe-inline'`.
 
+O widget VLibras carrega o script principal de `vlibras.gov.br`, mas seus
+módulos, imagens, fontes e ícones são servidos pelo CDN `cdn.jsdelivr.net`.
+Por isso o CDN está liberado nas diretivas `script-src`, `style-src`, `img-src`,
+`font-src`, `connect-src` e `media-src`.
+
 ### Sessão e cookies
 
 - Cookie `httpOnly`, `sameSite=lax`, `path=/`, `priority=high` e `secure` em

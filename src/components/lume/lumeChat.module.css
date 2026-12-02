@@ -1,32 +1,38 @@
+
 .widget {
   --lume-bottom: max(1rem, env(safe-area-inset-bottom));
   --lume-right: max(1rem, env(safe-area-inset-right));
+
   position: fixed;
-  z-index: 50;
   right: var(--lume-right);
   bottom: var(--lume-bottom);
+  z-index: 9999;
 }
 
-/* Cede espaço ao painel do VLibras enquanto ele estiver aberto. */
+/* Oculta o Lume enquanto o VLibras estiver aberto */
 :global(body:has([vw-plugin-wrapper].active)) .widget {
   display: none;
 }
 
 .panel {
   position: absolute;
-  right: max(0px, calc(3.5rem - var(--lume-right)));
+  right: 0;
   bottom: calc(100% + 0.75rem);
-  width: min(24rem, calc(100vw - 3.5rem - max(0.5rem, env(safe-area-inset-left))));
-  height: min(30rem, calc(100dvh - var(--lume-bottom) - 4.5rem));
+
+  width: min(24rem, calc(100vw - 2rem));
+  height: min(30rem, calc(100dvh - 5rem));
+
   box-shadow: var(--shadow-lg);
+  overflow: hidden;
 }
 
 @media (max-height: 26rem) {
   .panel {
-    overflow-y: auto;
+    height: calc(100dvh - 5rem);
   }
 
   .conversation {
-    flex: none;
+    flex: 1 1 auto;
+    min-height: 0;
   }
 }

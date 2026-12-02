@@ -3,6 +3,15 @@
 import Script from "next/script";
 
 export default function VLibras() {
+  const initializeVLibras = () => {
+    if (!window.VLibras) {
+      console.error("VLibras não foi carregado.");
+      return;
+    }
+
+    new window.VLibras.Widget("https://vlibras.gov.br/app");
+  };
+
   return (
     <>
       <div className="enabled">
@@ -15,11 +24,8 @@ export default function VLibras() {
       <Script
         src="https://vlibras.gov.br/app/vlibras-plugin.js"
         strategy="afterInteractive"
-        onLoad={() => {
-          new window.VLibras.Widget(
-            "https://vlibras.gov.br/app"
-          );
-        }}
+        onReady={initializeVLibras}
+        onError={() => console.error("Erro ao carregar o script VLibras.")}
       />
     </>
   );

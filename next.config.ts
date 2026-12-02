@@ -5,7 +5,8 @@ const isProd = process.env.NODE_ENV === "production";
 
 // Evita forçar HTTPS em builds de produção executados localmente via HTTP.
 const appOrigin = process.env.APP_ORIGIN?.trim() ?? "";
-const isLoopbackOrigin = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(appOrigin);
+const isLoopbackOrigin =
+  /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(appOrigin);
 const enforceHttps = isProd && !isLoopbackOrigin;
 
 const allowedOrigins = (process.env.SERVER_ACTION_ALLOWED_ORIGINS ?? "")
@@ -13,16 +14,21 @@ const allowedOrigins = (process.env.SERVER_ACTION_ALLOWED_ORIGINS ?? "")
   .map((origin) => origin.trim())
   .filter(Boolean);
 
+// O widget VLibras carrega o script principal do vlibras.gov.br, mas os
+// módulos, imagens e fontes são servidos pelo CDN da jsDelivr.
+const vlibrasOrigins = "https://vlibras.gov.br https://*.vlibras.gov.br";
+const vlibrasCdn = "https://cdn.jsdelivr.net";
+
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://vlibras.gov.br https://*.vlibras.gov.br${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline' https://vlibras.gov.br https://*.vlibras.gov.br",
-  "img-src 'self' data: blob: https://vlibras.gov.br https://*.vlibras.gov.br",
-  "font-src 'self' data: https://vlibras.gov.br https://*.vlibras.gov.br",
-  `connect-src 'self' ${isDev ? "ws: wss: " : ""}https://vlibras.gov.br https://*.vlibras.gov.br`,
-  "media-src 'self' blob: data: https://vlibras.gov.br https://*.vlibras.gov.br",
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' ${vlibrasOrigins} ${vlibrasCdn}${isDev ? " 'unsafe-eval'" : ""}`,
+  `style-src 'self' 'unsafe-inline' ${vlibrasOrigins} ${vlibrasCdn}`,
+  `img-src 'self' data: blob: ${vlibrasOrigins} ${vlibrasCdn}`,
+  `font-src 'self' data: ${vlibrasOrigins} ${vlibrasCdn}`,
+  `connect-src 'self' ${isDev ? "ws: wss: " : ""}${vlibrasOrigins} ${vlibrasCdn}`,
+  `media-src 'self' blob: data: ${vlibrasOrigins} ${vlibrasCdn}`,
   "worker-src 'self' blob:",
-  "frame-src https://vlibras.gov.br https://*.vlibras.gov.br",
+  `frame-src ${vlibrasOrigins}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -43,10 +49,16 @@ const securityHeaders = [
   { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), interest-cohort=()",
+    value:
+      "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), interest-cohort=()",
   },
   ...(enforceHttps
-    ? [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }]
+    ? [
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=31536000; includeSubDomains",
+        },
+      ]
     : []),
 ];
 
@@ -87,7 +99,9 @@ const nextConfig: NextConfig = {
       {
         // Páginas públicas: política de referência padrão.
         source: "/((?!auth|dashboard|escolha-perfil|escolher-jogo).*)",
-        headers: [{ key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }],
+        headers: [
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
       },
       {
         // Área autenticada e fluxo de autenticação: nunca cachear nem indexar.
