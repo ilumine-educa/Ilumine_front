@@ -9,7 +9,7 @@ const MAX_RESPONSE_BYTES = 1_000_000;
 const MAX_TOKEN_LENGTH = 4_096;
 
 export class ApiError extends Error {
-  constructor(public status: number) {
+  constructor(public status: number, public retryAfter?: string) {
     super("Falha na comunicação com a API.");
   }
 }
@@ -91,7 +91,7 @@ export async function requestApi<T>(
   if (!response.ok) {
     // Não propaga corpo de erro da API para o navegador.
     await response.body?.cancel().catch(() => undefined);
-    throw new ApiError(response.status);
+    throw new ApiError(response.status, response.headers.get("Retry-After") ?? undefined);
   }
 
   if (response.status === 204 || response.status === 205) return undefined as T;

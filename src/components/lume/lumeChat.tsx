@@ -39,13 +39,14 @@ export default function LumeChat({
   const [turns, setTurns] = useState<LumeTurn[]>([]);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const [retryAfterMs, setRetryAfterMs] = useState<number>();
   const dialogId = useId();
   const launcher = useRef<HTMLButtonElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
   const conversation = useRef<HTMLDivElement>(null);
   const inFlight = useRef<{ discarded: boolean } | null>(null);
-  const canSend = Boolean(askAction);
+  const canSend = context === "responsible" && Boolean(askAction);
 
   useEffect(() => {
     if (open) title.current?.focus();
@@ -55,6 +56,12 @@ export default function LumeChat({
     const log = conversation.current;
     if (log && (turns.length > 0 || pending)) log.scrollTop = log.scrollHeight;
   }, [open, turns.length, pending]);
+
+  useEffect(() => {
+    if (retryAfterMs === undefined) return;
+    const timer = window.setTimeout(() => setRetryAfterMs(undefined), retryAfterMs);
+    return () => window.clearTimeout(timer);
+  }, [retryAfterMs]);
 
   function minimize() {
     setOpen(false);
@@ -72,7 +79,7 @@ export default function LumeChat({
   async function sendQuestion(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const question = draft.trim();
-    if (!askAction || !question || inFlight.current) return;
+    if (!canSend || !askAction || !question || inFlight.current || retryAfterMs !== undefined) return;
 
     const request = { discarded: false };
     inFlight.current = request;
@@ -81,6 +88,9 @@ export default function LumeChat({
 
     try {
       const result = await askAction(question);
+      if (!result.ok && result.retryAfterMs !== undefined) {
+        setRetryAfterMs(result.retryAfterMs);
+      }
       if (request.discarded) return;
 
       if (result.ok) {
@@ -217,7 +227,7 @@ export default function LumeChat({
               />
               <button
                 type="submit"
-                disabled={!canSend || !draft.trim() || pending}
+                disabled={!canSend || !draft.trim() || pending || retryAfterMs !== undefined}
                 aria-label="Enviar pergunta"
                 className={`grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-text-inverse enabled:hover:bg-primary-hover disabled:bg-surface-secondary disabled:text-text-secondary ${focusRing}`}
               >
@@ -234,7 +244,13 @@ export default function LumeChat({
                   : "O envio de perguntas será disponibilizado em breve."}
             </p>
             {pending && <p role="status" className="mt-2 text-xs text-text-secondary">Aguardando resposta do Lume…</p>}
-            {error && <p role="alert" className="mt-2 text-xs leading-relaxed text-text-primary">{error}</p>}
+            {(retryAfterMs !== undefined || error) && (
+              <p role="alert" className="mt-2 text-xs leading-relaxed text-text-primary">
+                {retryAfterMs !== undefined
+                  ? "O limite de uso do Lume foi atingido. O envio será liberado após o tempo de espera."
+                  : error}
+              </p>
+            )}
           </form>
         </section>
       )}
